@@ -1,0 +1,6 @@
+name = "HypercubeYM"
+version = "1.0.0"
+defaultTargets = ["HypercubeYM"]
+
+[[lean_lib]]
+name = "HypercubeYM"

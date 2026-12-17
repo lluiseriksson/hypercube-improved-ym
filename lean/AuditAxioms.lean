@@ -1,0 +1,36 @@
+import HypercubeYM
+
+-- ConservationAndCeiling (9 public theorem declarations)
+#print axioms HypercubeYM.ConservationAndCeiling.temporal_span_le_one_offshell_nogo
+#print axioms HypercubeYM.ConservationAndCeiling.temporal_span_le_one_eom_lockin
+#print axioms HypercubeYM.ConservationAndCeiling.three_basis_dispersion_fix
+#print axioms HypercubeYM.ConservationAndCeiling.face_diagonal_universal_ceiling
+#print axioms HypercubeYM.ConservationAndCeiling.zone_edge_universal_value
+#print axioms HypercubeYM.ConservationAndCeiling.hessian_weight_positivity_all_u_v
+#print axioms HypercubeYM.ConservationAndCeiling.zone_corner_marginal_threshold
+#print axioms HypercubeYM.ConservationAndCeiling.hc9_hc11_hc7_3basis_parameters
+#print axioms HypercubeYM.ConservationAndCeiling.interpolation_threshold_and_pythagorean
+
+-- FarkasDimensions (6 public theorem declarations)
+#print axioms HypercubeYM.FarkasDimensions.all_13_orbits_conservation_law_all_d
+#print axioms HypercubeYM.FarkasDimensions.farkas_d4_max_c0_one_third
+#print axioms HypercubeYM.FarkasDimensions.farkas_d5_zero_plaquette_forced
+#print axioms HypercubeYM.FarkasDimensions.farkas_na_strictly_negative_all_d_ge_6
+#print axioms HypercubeYM.FarkasDimensions.farkas_ab_strictly_negative_all_d_ge_9
+#print axioms HypercubeYM.FarkasDimensions.abelian_plaquette_orbit12_all_4_to_8
+
+-- BernsteinGaussLaw (8 public theorem declarations)
+#print axioms HypercubeYM.BernsteinGaussLaw.bernstein1d_expand
+#print axioms HypercubeYM.BernsteinGaussLaw.symBernstein3D_nonneg
+#print axioms HypercubeYM.BernsteinGaussLaw.s00_positivity_all_a2_nonneg
+#print axioms HypercubeYM.BernsteinGaussLaw.Q_bernstein_coeffs_nonneg_all_a2_ge_1_6
+#print axioms HypercubeYM.BernsteinGaussLaw.Tr_bernstein_coeffs_nonneg_all_a2_ge_1_6
+#print axioms HypercubeYM.BernsteinGaussLaw.universal_marginal_gaussian_link_rp_sufficiency
+#print axioms HypercubeYM.BernsteinGaussLaw.Q_hc9_exact_corner_values
+#print axioms HypercubeYM.BernsteinGaussLaw.Q_threshold_exact_corner_values
+
+-- LinkRPObstruction (4 public theorem declarations)
+#print axioms HypercubeYM.LinkRPObstruction.joint_saturation_eliminates_plaquettes_12edge
+#print axioms HypercubeYM.LinkRPObstruction.chair_12edge_strict_negativity
+#print axioms HypercubeYM.LinkRPObstruction.hc9_hc11_global_coercivity
+#print axioms HypercubeYM.LinkRPObstruction.oa4_pythagorean_and_sevenfold_gain

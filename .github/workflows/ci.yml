@@ -1,0 +1,53 @@
+name: Four-Layer Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-all-layers:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Layer 1 - Pure-Init Lean 4.36.0 build and axiom audit
+        run: |
+          cd lean
+          lake build --wfail
+          lake env lean AuditAxioms.lean > /tmp/lean_axioms_audit.txt
+          diff -u ../certs/lean_axioms_audit.txt /tmp/lean_axioms_audit.txt
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verified Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt
+
+      - name: Layer 2 - Zero-float exact-Q certificate verification
+        run: |
+          python src/verify_exact_q.py --check
+
+      - name: Layer 3 - Dual Arb256 + mpmath.iv85 interval certificate verification
+        run: |
+          python src/verify_intervals.py --check
+
+      - name: Layer 4 - Nonlinear lattice gauge and concordance pytest suite
+        run: |
+          pytest -v -W error tests/test_hypercube_ym.py
+
+      - name: Verify SHA-256 manifest
+        run: |
+          sha256sum -c MANIFEST.sha256

@@ -1,0 +1,7 @@
+=== M4 PAPER #20 FOUR-LAYER VERIFICATION TRANSCRIPT ===
+Date: 2026-12-17
+Layer 1: Lean 4.36.0 pure-Init (27 theorems, 0 sorry, 0 Classical.choice, 0 native_decide, lake build --wfail PASS)
+Layer 2: src/verify_exact_q.py --check PASS, AST=(0, 0, 0), byte-for-byte=match
+Layer 3: src/verify_intervals.py --check PASS, Arb 256-bit + mpmath.iv 85-digit, hull width < 2.1e-75, byte-for-byte=match
+Layer 4: pytest -v -W error tests/test_hypercube_ym.py -> 6 passed, 0 warnings
+LaTeX: pdflatex 3 passes -> 0 warnings, 0 overfull/underfull hboxes, 18 pages
