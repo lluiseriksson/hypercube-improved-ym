@@ -59,40 +59,50 @@ theorem zone_edge_universal_value
     3 * (a0 + 2 * b1) = a0 - 48 * a1 ∧ (a1 = 0 → 3 * (a0 + 2 * b1) = a0) := by
   constructor <;> omega
 
-/-- Theorem 3 (Exact 4D Hessian No-Doubler Threshold `alpha_2 >= -1/3`):
-    Homogeneous integer form with `0 <= u <= D`, `0 <= v <= D` and `alpha_2 = a2_3 / 3`:
-    `3*D^2 - D*(u + v) + a2_3*u*v = 3*(D-u)*(D-v) + 2*(u*(D-v) + v*(D-u)) + (1 + a2_3)*u*v >= 0`
-    whenever `1 + a2_3 >= 0` (i.e. `alpha_2 >= -1/3`). -/
+/-- Theorem 3 (Exact 4D Hessian No-Doubler Threshold `alpha_2 >= -1/3` for arbitrary rational `p / q`):
+    Homogeneous integer form with `0 <= u <= D`, `0 <= v <= D`, `0 < q`, and `alpha_2 = p / q`:
+    `3*q*D^2 - q*D*(u + v) + 3*p*u*v = 3*q*(D-u)*(D-v) + 2*q*(u*(D-v) + v*(D-u)) + (q + 3*p)*u*v >= 0`
+    whenever `q + 3*p >= 0` (i.e. `alpha_2 >= -1/3`). -/
 theorem hessian_weight_positivity_all_u_v
-    (u v D a2_3 : Int)
+    (u v D p q : Int)
     (hu0 : 0 ≤ u) (hu1 : u ≤ D)
     (hv0 : 0 ≤ v) (hv1 : v ≤ D)
-    (ha : 0 ≤ 1 + a2_3) :
-    0 ≤ 3 * (D * D) - D * (u + v) + a2_3 * (u * v) := by
+    (hq : 0 < q) (ha : 0 ≤ q + 3 * p) :
+    0 ≤ 3 * q * (D * D) - q * D * (u + v) + 3 * p * (u * v) := by
   have hDu : 0 ≤ D - u := by omega
   have hDv : 0 ≤ D - v := by omega
-  have t1 : 0 ≤ 3 * ((D - u) * (D - v)) :=
+  have hq0 : 0 ≤ q := by omega
+  have t1 : 0 ≤ 3 * q * ((D - u) * (D - v)) :=
     Int.mul_nonneg (by omega) (Int.mul_nonneg hDu hDv)
-  have t2 : 0 ≤ 2 * (u * (D - v)) :=
+  have t2 : 0 ≤ 2 * q * (u * (D - v)) :=
     Int.mul_nonneg (by omega) (Int.mul_nonneg hu0 hDv)
-  have t3 : 0 ≤ 2 * (v * (D - u)) :=
+  have t3 : 0 ≤ 2 * q * (v * (D - u)) :=
     Int.mul_nonneg (by omega) (Int.mul_nonneg hv0 hDu)
-  have t4 : 0 ≤ (1 + a2_3) * (u * v) :=
+  have t4 : 0 ≤ (q + 3 * p) * (u * v) :=
     Int.mul_nonneg ha (Int.mul_nonneg hu0 hv0)
   have hid :
-      3 * (D * D) - D * (u + v) + a2_3 * (u * v) =
-      3 * ((D - u) * (D - v)) + 2 * (u * (D - v)) + 2 * (v * (D - u)) + (1 + a2_3) * (u * v) := by
+      3 * q * (D * D) - q * D * (u + v) + 3 * p * (u * v) =
+      3 * q * ((D - u) * (D - v)) + 2 * q * (u * (D - v)) + 2 * q * (v * (D - u)) + (q + 3 * p) * (u * v) := by
     have p1 : (D - u) * (D - v) = D * D - D * v - u * D + u * v := by
       simp only [Int.sub_mul, Int.mul_sub]; omega
     have p2 : u * (D - v) = u * D - u * v := Int.mul_sub u D v
     have p3 : v * (D - u) = v * D - v * u := Int.mul_sub v D u
-    have p4 : (1 + a2_3) * (u * v) = u * v + a2_3 * (u * v) := by
-      rw [Int.add_mul, Int.one_mul]
-    have p5 : D * (u + v) = D * u + D * v := Int.mul_add D u v
+    have p4 : (q + 3 * p) * (u * v) = q * (u * v) + 3 * p * (u * v) := Int.add_mul q (3 * p) (u * v)
+    have p5 : q * D * (u + v) = q * D * u + q * D * v := Int.mul_add (q * D) u v
     have c1 : u * D = D * u := Int.mul_comm u D
     have c2 : v * D = D * v := Int.mul_comm v D
     have c3 : v * u = u * v := Int.mul_comm v u
     rw [p1, p2, p3, p4, p5, c1, c2, c3]
+    simp only [Int.mul_add, Int.mul_sub]
+    have a1 : 3 * q * (D * u) = 3 * (q * (D * u)) := Int.mul_assoc 3 q (D * u)
+    have a2 : 3 * q * (D * v) = 3 * (q * (D * v)) := Int.mul_assoc 3 q (D * v)
+    have a3 : 2 * q * (D * u) = 2 * (q * (D * u)) := Int.mul_assoc 2 q (D * u)
+    have a4 : 2 * q * (D * v) = 2 * (q * (D * v)) := Int.mul_assoc 2 q (D * v)
+    have a5 : q * D * u = q * (D * u) := Int.mul_assoc q D u
+    have a6 : q * D * v = q * (D * v) := Int.mul_assoc q D v
+    have a7 : 3 * q * (u * v) = 3 * (q * (u * v)) := Int.mul_assoc 3 q (u * v)
+    have a8 : 2 * q * (u * v) = 2 * (q * (u * v)) := Int.mul_assoc 2 q (u * v)
+    rw [a1, a2, a3, a4, a5, a6, a7, a8]
     omega
   rw [hid]
   omega

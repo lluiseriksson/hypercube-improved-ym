@@ -192,7 +192,7 @@ def test_nonconstant_smooth_su3_continuum_limit():
     I3 = np.eye(3, dtype=np.complex128)
 
     def expm3_small(X):
-        # Exact 10th-order Taylor exponential for ||X|| < 0.05 (machine precision ~1e-16)
+        # 10th-order truncated Taylor matrix exponential for ||X|| < 0.05 (machine precision ~1e-16)
         res = I3.copy()
         term = I3.copy()
         for k in range(1, 11):
@@ -215,6 +215,7 @@ def test_nonconstant_smooth_su3_continuum_limit():
     sqrt3_12 = math.sqrt(3.0) / 12.0
 
     def link_U(x, mu, a):
+        # 2-point Gauss-Legendre 4th-order truncated Magnus approximation to path-ordered exponential
         x1 = x.copy()
         x2 = x.copy()
         x1[mu] += a * g1
@@ -600,35 +601,10 @@ def test_12edge_chair_link_rp_obstruction_exact_and_numerical():
     v_C0 = to_exp_vec(C0)
 
     def exact_u1_o_beta2(oid):
-        # Im(W(C1)) * Im(W(C0)) = (-1/4) * (z^{C1} - z^{-C1}) * (z^{C0} - z^{-C0})
-        # Action expansion at O(beta^2): (1/2) * (sum_L Re(W(L)))^2 = (1/8) * (sum_L (z^L + z^{-L}))^2
-        # (with factor 1/2 in S_beta = -beta * sum c Re Tr W / N -> each real trace is (z^L + z^{-L})/2)
-        # Wait: for U(1), S = beta * c * sum_L (1 - Re W(L)), so exp(-S) at O(beta^2 c^2) has
-        # (1/2!) * (sum_L (z^L + z^{-L})/2)^2 = (1/8) * sum_{L1,L2} (z^{L1}+z^{-L1})(z^{L2}+z^{-L2}).
-        # And <F Theta F> = <Im W(C1) * (-Im W(C0))> because Theta(Im W(C1)) = -Im W(C0)!
-        # WAIT: verify sign of Theta(Im W(C1)):
-        # Under reflection Theta, U_j(1, x) -> U_j(0, x)^dagger? NO!
-        # Spatial link U_j(1, x) is mapped by Theta to U_j(0, x), AND complex conjugation maps
-        # W(C1) -> W(C0)^* = W(C0)^{-1}! Hence Theta(Im W(C1)) = Im(W(C0)^*) = -Im W(C0)!
-        # Let's check directly: for F = i/2 (W(C1)^* - W(C1)) = Im W(C1),
-        # Theta(F) = -i/2 (W(C0) - W(C0)^*) = -Im W(C0), so F * Theta(F) = -Im(W(C1)) * Im(W(C0))!
-        # WAIT: Check sign on a single-plaquette real observable G = Re W(P1):
-        # Theta(G) = Re W(P0), G Theta(G) = Re W(P1) Re W(P0) > 0.
-        # For F = i (W(C1) - W(C1)^*) / 2 = Im W(C1) (real valued!):
-        # Osterwalder-Schrader reflection Theta is ANTILINEAR on observables:
-        # Theta(c * O(U_+)) = c^* * O(r U_+) where (r U)_j(0, x) = U_j(1, x).
-        # Wait: W(C1) is built from spatial links U_j(1, x); under spatial reflection of the
-        # time coordinate t -> 1 - t, spatial links map U_j(1, x) -> U_j(0, x) WITHOUT dagger,
-        # and antilinearity conjugates the matrix elements -> W(C1)^* = W(C0^{-1})!
-        # Wait: for a REAL observable F = Im W(C1) = (W(C1) - W(C1)^*)/(2i),
-        # Theta(F) = (W(C0)^* - W(C0))/(-2i) = (W(C0) - W(C0)^*)/(2i) = +Im W(C0)!!
-        # YES! F is REAL, so complex conjugation leaves the real function Im(.) invariant,
-        # while mapping W(C1) -> W(C0)!
-        # Wait: let's check BOTH with the sign of (W(C1) - W(C1)^*)(W(C0) - W(C0)^*) / (-4)!
-        # (1 / (-4)) * (z^{C1} - z^{-C1})(z^{C0} - z^{-C0})
-        # = (1/4) * (z^{C1 - C0} + z^{-C1 + C0} - z^{C1 + C0} - z^{-C1 - C0})!
-        # A crossing loop L1*L2 with same orientation on C1 and OPPOSITE on C0 cancels z^{C1 - C0} (T_-, POSITIVE!),
-        # whereas same orientation on BOTH C1 and C0 cancels z^{C1 + C0} (T_+, NEGATIVE!)!
+        # Since F = Im W(C1) is real-valued, Theta_{1/2}(F) = Im W(C0) and
+        # Im W(C1) * Im W(C0) = (1/4) * (z^{C1-C0} + z^{-(C1-C0)} - z^{C1+C0} - z^{-(C1+C0)}).
+        # The O(beta^2) crossing expansion contributes (1/2!) * (1/2)^2 * sum (z^L + z^{-L})^2,
+        # giving (1/16) * (n_Tm - n_Tp) where T_- cancels z^{C1-C0} and T_+ cancels z^{C1+C0}.
         loops = crossing_supported_loops(oid)
         vecs = [to_exp_vec(sp) for sp in loops]
         # Count exact cancellations against z^{C1 - C0} (T_-) and z^{C1 + C0} (T_+)
