@@ -92,8 +92,8 @@ def random_sun_config(L: int, N: int, seed: int, amp: float = 0.6):
 def test_nonlinear_sun_positivity_and_piflux_zero_modes():
     """
     Test 1: Verify non-negativity of all 13 orbit actions on nonlinear SU(2), SU(3), SU(4)
-    gauge fields on T_4^4, strict coercivity S_HC9, S_HC11 >= (1/3) S_0, and explicit
-    non-flat Z_2 two-plane pi-flux zero modes of pure S_11 and S_12.
+    gauge fields on T_3^4, strict coercivity S_HC9, S_HC11 >= (1/3) S_0, and explicit
+    4D non-flat Z_2 two-plane pi-flux zero modes of pure S_11 and S_12 on T_4^4.
     """
     eq, _ = load_certs()
     orbits_words = [generate_orbit_4d(o["rep"]) for o in eq["orbits_le8"]]
@@ -675,8 +675,8 @@ def test_12edge_chair_link_rp_obstruction_exact_and_numerical():
 def test_site_reflection_positivity_temporal_span_le_one():
     """
     Test 5: Exhaustively verify that EVERY loop across all 13 unit-hypercube orbits
-    (all 774 loops/site in 4D) has temporal span <= 1, guaranteeing Osterwalder-Seiler
-    site reflection positivity at ALL couplings beta > 0 for every all-positive action c_i >= 0.
+    (all 892 loops/site in 4D) has temporal span <= 1, guaranteeing Osterwalder-Seiler
+    site reflection positivity at ALL couplings beta > 0 for every finite real linear combination.
     """
     eq, _ = load_certs()
     total_loops = 0
