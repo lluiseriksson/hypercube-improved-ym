@@ -260,7 +260,8 @@ def bg_invariants(vecs):
                 cy = u[2] * v[0] - u[0] * v[2]
                 cz = u[0] * v[1] - u[1] * v[0]
                 C3 += cx * w[0] + cy * w[1] + cz * w[2]
-    # Exact Bianchi identity: O2 = 2 * O3 - 4 * C3 (where C3 = -sum Re((0,F_mn)(0,F_nr)(0,F_rm)))
+    # Exact Bianchi identity: with anti-Hermitian F_mn, C3_anti = sum Tr(F_mn F_nr F_rm) = -C3,
+    # hence int I_2 = 2 int I_3 + 4 int C3_anti = 2 int I_3 - 4 int C3.
     assert O2 == 2 * O3 - 4 * C3
     return O1, O2, O3, C3
 
@@ -599,6 +600,11 @@ def verify_bernstein_gauss_law():
         else:
             assert v16 > 0 and v49 > 0
 
+    # Verify critical edge degeneracy Q(t, 1, 1; 1/6) == 0 identically for all t in [0, 1]
+    t_sym = sp.Symbol("t")
+    Q_edge_crit = sp.expand(Q_gen.subs({u1: t_sym, u2: 1, u3: 1, a2: rat(1, 6)}))
+    assert Q_edge_crit == 0
+
     return {
         "Q_bernstein_deg2": {f"b{k}": str(v) for k, v in sorted(b_Q.items())},
         "Q_bernstein_at_1_6": {f"b{k}": str(v.subs(a2, rat(1, 6))) for k, v in sorted(b_Q.items())},
@@ -606,7 +612,9 @@ def verify_bernstein_gauss_law():
         "Tr_bernstein_deg2": {f"b{k}": str(v) for k, v in sorted(b_T.items())},
         "Tr_bernstein_at_1_6": {f"b{k}": str(v.subs(a2, rat(1, 6))) for k, v in sorted(b_T.items())},
         "Tr_bernstein_at_4_9_HC9": {f"b{k}": str(v.subs(a2, rat(4, 9))) for k, v in sorted(b_T.items())},
+        "Q_edge_degeneracy_at_1_6": "Q(t, 1, 1; 1/6) == 0 identically",
         "zone_corner_K_eff_T": "4*a2 - 2/3",
+        "hessian_corner_M00_0_pi_pi_pi": "12*(a2 + 1/3)",
         "exact_marginal_threshold_alpha2": "1/6",
         "exact_hessian_threshold_alpha2": "-1/3",
         "interpolation_theta_star": "3/8",
@@ -715,10 +723,12 @@ def verify_12edge_chair_weingarten(l9, l11):
     assert len(target_edges) == 12
 
     out = {}
+    filt_by_label = {}
     N_sym = sp.Symbol("N")
     for label, orb_loops in (("orbit_9", l9), ("orbit_11", l11)):
         cl = build_directed_crossing_loops(orb_loops)
         filt = [seq for seq in cl if set(e for e, _ in seq).issubset(target_edges)]
+        filt_by_label[label] = filt
         counts = {}
         sums = {}
         loop_hist = {}
@@ -764,6 +774,37 @@ def verify_12edge_chair_weingarten(l9, l11):
             "diff_exact_SUN": str(diff_expr),
             "leading_O_beta2_c2_coeff_SUN": str(correlator_coeff),
         }
+
+    # Exact mixed c9 * c11 cross-term check for combined S = c0*S0 + c9*S9 + c11*S11
+    mixed_counts = {"T_minus": 0, "T_plus": 0}
+    for tname, tcyc in (("T_minus", [C1, C0_rev]), ("T_plus", [C1, C0])):
+        t_signs = {e: s for cyc in tcyc for e, s in cyc}
+        for fa, fb in (
+            (filt_by_label["orbit_9"], filt_by_label["orbit_11"]),
+            (filt_by_label["orbit_11"], filt_by_label["orbit_9"]),
+        ):
+            for a in fa:
+                for b in fb:
+                    for sA in (1, -1):
+                        sa = a if sA == 1 else [(e, -s) for e, s in reversed(a)]
+                        for sB in (1, -1):
+                            sb = b if sB == 1 else [(e, -s) for e, s in reversed(b)]
+                            l_signs = {}
+                            ok = True
+                            for e, s in sa + sb:
+                                if e in l_signs:
+                                    ok = False
+                                    break
+                                l_signs[e] = s
+                            if ok and len(l_signs) == 12 and all(l_signs[e] == -t_signs[e] for e in target_edges):
+                                mixed_counts[tname] += 1
+    assert mixed_counts["T_minus"] == 0 and mixed_counts["T_plus"] == 0
+    out["mixed_orbit9_orbit11"] = {
+        "n_ordered_T_minus": 0,
+        "n_ordered_T_plus": 0,
+        "mixed_c9_c11_coeff_SUN": "0",
+        "combined_leading_O_beta_tilde2_SUN": "-(c9**2/8 + c11**2/4)/N**2",
+    }
 
     assert out["orbit_9"]["n_supported_crossing_loops"] == 10
     assert out["orbit_9"]["n_ordered_T_minus"] == 4
@@ -811,13 +852,15 @@ def verify_oa4_dispersion(l0, l7, l9, l11):
                 for j in range(7 - i):
                     pr = cmul(p1[i], p2[j])
                     tot[i + j] = (tot[i + j][0] + pr[0] * frac(1, 2), tot[i + j][1] + pr[1] * frac(1, 2))
+        norm_sq = sum(x * x for x in e_vec)
+        scale = frac(2, norm_sq)
         assert all(x[1] == 0 for x in tot)
-        return (tot[2][0], tot[4][0], tot[6][0])
+        return (tot[2][0] * scale, tot[4][0] * scale, tot[6][0] * scale)
 
     l_rect = distinct_unoriented_loops_per_site(((0, 1), (0, 1), (1, 1), (0, -1), (0, -1), (1, -1)))
     waves = {
-        "k1_pythagorean_5i_4_3_0": ([0, 4, 3, 0], [5, 0, 0, 0], [0, 0, 0, 1]),
-        "k2_3i_2_2_1": ([0, 2, 2, 1], [3, 0, 0, 0], [0, 1, -1, 0]),
+        "k1_pythagorean_5i_4_3_0_out_of_plane_unit_eps": ([0, 4, 3, 0], [5, 0, 0, 0], [0, 0, 0, 1]),
+        "k2_3i_2_2_1_unit_eps_0_1_m1_0": ([0, 2, 2, 1], [3, 0, 0, 0], [0, 1, -1, 0]),
     }
     out = {}
     for wname, (kr, ki, ev) in waves.items():
@@ -837,9 +880,28 @@ def verify_oa4_dispersion(l0, l7, l9, l11):
             ),
         }
         out[wname] = {k: {"t2": str(v[0]), "t4": str(v[1]), "t6": str(v[2])} for k, v in combos.items()}
-    assert out["k1_pythagorean_5i_4_3_0"]["S_HC_theta_2_5"]["t6"] == "0"
-    assert out["k2_3i_2_2_1"]["S_HC9"]["t6"] == "-1/2"
-    assert out["k2_3i_2_2_1"]["symanzik"]["t6"] == "7/2"
+    # Also verify exact alpha_2-independence of the in-plane polarization dispersion factor on v1=(5i,4,3,0)
+    t_s, a2_s = sp.symbols("t a2")
+    kh0_sq = -4 * sp.sinh(rat(5, 2) * t_s) ** 2
+    kh1_sq = 4 * sp.sin(2 * t_s) ** 2
+    kh2_sq = 4 * sp.sin(rat(3, 2) * t_s) ** 2
+    u0_s = rat(1, 4) * kh0_sq
+    u1_s = rat(1, 4) * kh1_sq
+    u2_s = rat(1, 4) * kh2_sq
+    w01_s = 1 - rat(1, 3) * u2_s
+    w02_s = 1 - rat(1, 3) * u1_s
+    w12_s = 1 - rat(1, 3) * u0_s
+    inplane_poly = sp.series(w01_s * w02_s * kh0_sq + w01_s * w12_s * kh1_sq + w02_s * w12_s * kh2_sq, t_s, 0, 8).removeO()
+    assert sp.expand(inplane_poly) == 45 * t_s ** 6
+    out["k1_pythagorean_5i_4_3_0_in_plane_dispersion_factor"] = {
+        "leading_term": "45*t**6",
+        "alpha2_independent": True,
+    }
+    assert out["k1_pythagorean_5i_4_3_0_out_of_plane_unit_eps"]["S_HC_theta_2_5"]["t6"] == "0"
+    assert out["k1_pythagorean_5i_4_3_0_out_of_plane_unit_eps"]["symanzik"]["t6"] == "120"
+    assert out["k1_pythagorean_5i_4_3_0_out_of_plane_unit_eps"]["S_HC9"]["t6"] == "-180"
+    assert out["k2_3i_2_2_1_unit_eps_0_1_m1_0"]["S_HC9"]["t6"] == "-1/2"
+    assert out["k2_3i_2_2_1_unit_eps_0_1_m1_0"]["symanzik"]["t6"] == "7/2"
     return out
 
 

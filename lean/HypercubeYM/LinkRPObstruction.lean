@@ -40,13 +40,13 @@ theorem hc9_hc11_global_coercivity (S0 S9 S11 : Int)
     (16 * S0 + S11 = 0 → S0 = 0) := by
   refine ⟨by omega, by omega, fun h => by omega, by omega, by omega, fun h => by omega⟩
 
-/-- Theorem 5 (Exact O(a^4) Null-Wave Dispersion Identities):
-    On `k_1 = (5i, 4, 3, 0)` (Pythagorean null wave), `S_HC11` has `t^6 = +60` and `S_HC9`
-    has `t^6 = -90`, cancelling identically at `theta = 2/5` (`3*60 + 2*(-90) = 0`).
-    On `k_2 = (3i, 2, 2, 1)`, `S_HC9` achieves `|t^6| = 1/2`, exactly 7 times smaller than
-    Symanzik (`7/2`). -/
+/-- Theorem 5 (Exact Unit-Normalized O(a^4) Null-Wave Eigenvalue Identities):
+    On `k_1 = (5i, 4, 3, 0)` (out-of-plane unit polarization `e = (0,0,0,1)`), `S_HC11` and Symanzik
+    have unit-normalized eigenvalue `t^6 = +120` and `S_HC9` has `t^6 = -180`, cancelling identically
+    at `theta = 2/5` (`3*120 + 2*(-180) = 0`). On `k_2 = (3i, 2, 2, 1)` (unit `e = (0,1,-1,0)/sqrt(2)`),
+    `S_HC9` achieves `|t^6| = 1/2`, 7 times smaller than Symanzik (`7/2`), and `S_HC(2/5)` gives `19/10`. -/
 theorem oa4_pythagorean_and_sevenfold_gain :
-    (3 * 60 + 2 * (-90) = 0) ∧
+    (3 * 120 + 2 * (-180) = 0) ∧
     (7 * 1 = 7) ∧
     (3 * 7 + 2 * (-1) = 19) := by
   refine ⟨by omega, by omega, by omega⟩

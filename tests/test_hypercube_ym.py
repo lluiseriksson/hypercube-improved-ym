@@ -487,6 +487,25 @@ def test_4d_brillouin_zone_3basis_and_gauss_law_phase_transition():
         non_zero_eigs = [e for e in eigs_cor if abs(e - expected_t) < 1e-12]
         assert len(non_zero_eigs) >= 2
 
+        # Hessian corner M_00(0, pi, pi, pi) == 12*(1/3 + alpha2)
+        M_cor4 = build_3basis_M([0.0, math.pi, math.pi, math.pi], 1.0, -1.0 / 3.0, alpha2)
+        assert abs(M_cor4[0, 0] - 12.0 * (1.0 / 3.0 + alpha2)) < 1e-13
+
+        # Universal alpha2-independent in-plane branch on (p, p, 0): cosh E_-- = (1 + 3u)/(1 - u)
+        for p_val in (0.7, math.pi / 2, 2.3):
+            u_val = math.sin(0.5 * p_val) ** 2
+            _, B_pp, K_pp = gauss_law_K_eff([p_val, p_val, 0.0], alpha2)
+            v_mm = np.array([1.0, -1.0, 0.0]) / math.sqrt(2.0)
+            cosh_mm = 1.0 + float(v_mm @ B_pp @ v_mm) / (2.0 * float(v_mm @ K_pp @ v_mm))
+            assert abs(cosh_mm - (1.0 + 3.0 * u_val) / (1.0 - u_val)) < 1e-12
+
+    # Critical threshold alpha_2 = 1/6 edge degeneracy: zero eigenvalue along (p1, pi, pi)
+    for p1_val in (0.4, 1.3, 2.5):
+        _, _, Ke_edge_crit = gauss_law_K_eff([p1_val, math.pi, math.pi], 1.0 / 6.0)
+        eigs_ec = sorted(np.linalg.eigvalsh(Ke_edge_crit))
+        # Two zero eigenvalues: longitudinal + degenerate transverse edge mode
+        assert abs(eigs_ec[0]) < 1e-13 and abs(eigs_ec[1]) < 1e-13
+
     # Dense 3D Brillouin-zone scan verifying sharp phase transition at alpha_2 = 1/6
     grid_1d = np.linspace(0.0, math.pi, 17)
     for alpha2 in (1.0 / 6.0, 8.0 / 45.0, 4.0 / 9.0):
@@ -633,14 +652,24 @@ def test_12edge_chair_link_rp_obstruction_exact_and_numerical():
 
     n9, tm9, tp9, c9_u1 = exact_u1_o_beta2(9)
     n11, tm11, tp11, c11_u1 = exact_u1_o_beta2(11)
-    # Every undirected pair can be negated as a whole to hit -(C1 +- C0), and each unordered pair
-    # contributes 2 ordered pairs -> compare directly against certificate:
-    # In exact_q_cert: n_supported_crossing_loops = 10 (Orbit 9), 4 (Orbit 11)
     assert n9 == 10 and n11 == 4
-    # In exact_u1_o_beta2, we only tested +target_Tm (not -target_Tm); by symmetry (-v1, -v2) hits -target_Tm,
-    # and wait: does (s1, s2) hit +target_Tm once per ordered pair? Let's verify exact coeff!
     assert tm9 == 4 and tp9 == 6 and abs(c9_u1 - (-1.0 / 8.0)) < 1e-15
     assert tm11 == 0 and tp11 == 4 and abs(c11_u1 - (-1.0 / 4.0)) < 1e-15
+
+    # Mixed c9 * c11 cross-term vanishes identically -> combined S_HC(theta) coeff = -(c9^2/8 + c11^2/4)/N^2
+    vecs9 = [to_exp_vec(sp) for sp in crossing_supported_loops(9)]
+    vecs11 = [to_exp_vec(sp) for sp in crossing_supported_loops(11)]
+    target_Tm = tuple(v_C1[i] - v_C0[i] for i in range(12))
+    target_Tp = tuple(v_C1[i] + v_C0[i] for i in range(12))
+    mixed_hits = 0
+    for v1 in vecs9:
+        for s1 in (1, -1):
+            for v2 in vecs11:
+                for s2 in (1, -1):
+                    tot = tuple(s1 * v1[i] + s2 * v2[i] for i in range(12))
+                    if tot == target_Tm or tot == target_Tp:
+                        mixed_hits += 1
+    assert mixed_hits == 0
 
 
 def test_site_reflection_positivity_temporal_span_le_one():
@@ -662,6 +691,7 @@ def test_site_reflection_positivity_temporal_span_le_one():
                     t += s
                 t_coords.append(t)
             assert max(t_coords) - min(t_coords) <= 1, f"Orbit {o['orbit_id']} exceeds temporal span 1"
+    assert total_loops == 892
     assert total_loops == sum(o["mult_d4"] for o in eq["orbits_le8"])
 
 

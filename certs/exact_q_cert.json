@@ -1,7 +1,7 @@
 {
   "provenance": {
     "script": "src/verify_exact_q.py",
-    "source_script_sha256": "b62813aeb814701a410b818c26259aefc9c812c63c6f4a37d37335597072bdac",
+    "source_script_sha256": "c09e14b72f7220faf779351e26a5c74e68a1094db1a9215161b820ca52e41172",
     "ast_audit": [
       0,
       0,
@@ -1027,7 +1027,9 @@
       "b(1, 2, 2)": "844/81",
       "b(2, 2, 2)": "560/27"
     },
+    "Q_edge_degeneracy_at_1_6": "Q(t, 1, 1; 1/6) == 0 identically",
     "zone_corner_K_eff_T": "4*a2 - 2/3",
+    "hessian_corner_M00_0_pi_pi_pi": "12*(a2 + 1/3)",
     "exact_marginal_threshold_alpha2": "1/6",
     "exact_hessian_threshold_alpha2": "-1/3",
     "interpolation_theta_star": "3/8",
@@ -1061,34 +1063,40 @@
       "T_plus_exact_SUN": "4/N**2",
       "diff_exact_SUN": "-4/N**2",
       "leading_O_beta2_c2_coeff_SUN": "-1/(4*N**2)"
+    },
+    "mixed_orbit9_orbit11": {
+      "n_ordered_T_minus": 0,
+      "n_ordered_T_plus": 0,
+      "mixed_c9_c11_coeff_SUN": "0",
+      "combined_leading_O_beta_tilde2_SUN": "-(c9**2/8 + c11**2/4)/N**2"
     }
   },
   "oa4_null_wave_dispersion": {
-    "k1_pythagorean_5i_4_3_0": {
+    "k1_pythagorean_5i_4_3_0_out_of_plane_unit_eps": {
       "wilson": {
         "t2": "0",
-        "t4": "-481/12",
-        "t6": "-15"
+        "t4": "-481/6",
+        "t6": "-30"
       },
       "symanzik": {
         "t2": "0",
         "t4": "0",
-        "t6": "60"
+        "t6": "120"
       },
       "S_HC9": {
         "t2": "0",
         "t4": "0",
-        "t6": "-90"
+        "t6": "-180"
       },
       "S_HC11": {
         "t2": "0",
         "t4": "0",
-        "t6": "60"
+        "t6": "120"
       },
       "S_HC7": {
         "t2": "0",
         "t4": "0",
-        "t6": "60"
+        "t6": "120"
       },
       "S_HC_theta_2_5": {
         "t2": "0",
@@ -1096,7 +1104,7 @@
         "t6": "0"
       }
     },
-    "k2_3i_2_2_1": {
+    "k2_3i_2_2_1_unit_eps_0_1_m1_0": {
       "wilson": {
         "t2": "0",
         "t4": "-19/2",
@@ -1127,6 +1135,10 @@
         "t4": "0",
         "t6": "19/10"
       }
+    },
+    "k1_pythagorean_5i_4_3_0_in_plane_dispersion_factor": {
+      "leading_term": "45*t**6",
+      "alpha2_independent": true
     }
   },
   "length10_universal_sample": [

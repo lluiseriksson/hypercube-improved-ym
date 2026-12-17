@@ -16,11 +16,11 @@
   linkcolor=blue!55!black,
   citecolor=blue!55!black,
   urlcolor=blue!55!black,
-  pdftitle={Universal Conservation Laws, Exact Dimensional Phase Transitions, and All-Positive Ghost-Free Unit-Hypercube O(a2)-Improved Lattice Gauge Actions in Four Dimensions},
+  pdftitle={Universal Conservation Laws, Dimensional Thresholds, and Non-Negative Unit-Hypercube O(a2)-Improved Lattice Gauge Actions},
   pdfauthor={Lluis Eriksson}
 }
 
-\newtheorem{theorem}{Theorem}[section]
+\newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -40,7 +40,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\C}{\mathbb{C}}
 
-\title{\bfseries Universal Conservation Laws, Exact Dimensional Phase Transitions, and All-Positive Ghost-Free Unit-Hypercube \texorpdfstring{$O(a^2)$}{O(a2)}-Improved Lattice Gauge Actions in Four Dimensions}
+\title{\bfseries Universal Conservation Laws, Dimensional Thresholds, and Non-Negative Unit-Hypercube \texorpdfstring{$O(a^2)$}{O(a2)}-Improved Lattice Gauge Actions}
 
 \author{Lluis Eriksson\\
 \small Independent Researcher, \"Ostersund, Sweden\\
@@ -52,60 +52,60 @@
 \maketitle
 
 \begin{abstract}
-Tree-level $O(a^2)$-improved lattice gauge actions of the L\"uscher--Weisz and Symanzik type introduce negative loop weights ($c_{\mathrm{rect}} = -1/12$), violating classical Wilson coercivity, destroying Osterwalder--Seiler reflection positivity, and spawning complex-conjugate ghost poles in the free gluon propagator. Recent work established that no non-negative $O(a^2)$-improved action exists using unit-hypercube loops of length at most $6$ in $d \ge 4$. In this work we resolve the full unit-hypercube problem across arbitrary loop lengths and spacetime dimensions $d \ge 4$ through five exact theorems. First, for every temporal-span-$\le 1$ lattice gauge action of arbitrary loop length $2k$ and arbitrary real weights $c_{\mathcal{C}} \in \R$, we prove the universal conservation law $a_1 + 2a_2 + a_3 = -\frac{1}{24}w_{\mathrm{norm}}$, implying an unconditional off-shell $O(a^2)$ no-go theorem, universal equation-of-motion lock-in $a_3 = -\frac{1}{24}$, complete absence of tree-level ghost poles, and a universal 3-basis representation in 4D whose Gauss-law cross-slab coupling satisfies $K_{\mathrm{eff},--}(\pi,\pi,0) = -24 a_1$, establishing that no dispersion-improved unit-hypercube action of any length can attain strict Gaussian link reflection positivity. Second, we classify all $13$ $O(d,\Z)$ non-backtracking unit-hypercube orbits of length $\le 8$ in general $d \ge 4$ with closed-form polynomials in $d$, shattering the 6-link barrier in $d = 4$ with strictly positive weights, exact sharp maximal plaquette weight $\max c_0 = 1/3$ certified by the unique Farkas dual $(1/3, -16, -24)$, and exact dimensional phase transitions $d_c^{\mathrm{NA}}(8) = 6$ (non-Abelian, via the universal two-integer dual $2a_1(d) + 3a_2(d) < 0$) and $d_c^{\mathrm{Ab}}(8) = 9$ (pure $\Uone$). Third, we classify all 4D unit-hypercube $O(a^2)$-improved free gluon actions by a single parameter $\alpha_2 \in \R$ and prove via exact degree-$(2,2,2)$ Bernstein expansions that global marginal Gaussian link reflection positivity (real, positive, ghost-free, oscillation-free dispersion across the entire Brillouin zone away from the three face-diagonals) holds if and only if $\alpha_2 \ge 1/6$. This produces a sharp dichotomy between the two maximal-plaquette simple-loop actions $S_{\mathrm{HC9}} = \frac{1}{3}S_0 + \frac{1}{72}S_9$ ($\alpha_2 = 4/9 > 1/6$) and $S_{\mathrm{HC11}} = \frac{1}{3}S_0 + \frac{1}{48}S_{11} \equiv_{\mathrm{free}} S_{\mathrm{HC7}}$ ($\alpha_2 = 0 < 1/6$), and reveals a Pythagorean $O(a^4)$-cancelling convex combination $S_{\mathrm{HC}}(2/5)$ ($\alpha_2 = 8/45 > 1/6$) whose gluon energy stays within $4.36\%$ of the continuum dispersion $|\vec{p}|$ all the way to the Brillouin-zone corner $(\pi,\pi,\pi)$. Fourth, retaining full Gauss-law integration via one-cut gauge fixing, we prove via a 12-edge joint-saturated 6-link spatial chair observable that non-perturbative link reflection positivity fails at $O(\tilde{\beta}^2)$ for both $S_{\mathrm{HC9}}$ ($-\tilde{\beta}^2 c_9^2/(8N^2)$, where $\tilde{\beta}=\beta/N$) and $S_{\mathrm{HC11}}$ ($-\tilde{\beta}^2 c_{11}^2/(4N^2)$) for all $\SU(N)$ ($N \ge 3$) and $\Uone$, while both actions retain all-coupling site reflection positivity, global coercivity $S \ge \frac{1}{3}S_0$, and a strict interior radiative stability margin. All algebraic, Farkas, Bernstein, Weingarten, and interval bounds are independently audited across four verification layers, including $27$ pure-\texttt{Init} Lean~4.36.0 theorems with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}.
+Tree-level $O(a^2)$-improved L\"uscher--Weisz (Symanzik) lattice gauge actions employ temporal-span-$2$ rectangles with negative weight $c_{\mathrm{rect}} = -1/12$; while classical coercivity ($S_{\mathrm{Sym}} \ge S_0$) survives, temporal-span-$2$ loops destroy Osterwalder--Seiler site and link reflection positivity and introduce unphysical ghost branches in the free gluon propagator. Recent work showed that no non-negative non-Abelian $O(a^2)$-improved action exists using unit-hypercube loops of length at most $6$ in $d \ge 4$. We resolve the unit-hypercube problem through five theorems. First, for every finite $O(d,\Z)$-invariant temporal-span-$\le 1$ action of arbitrary loop length and arbitrary real weights, we prove $a_1 + 2a_2 + a_3 = -\frac{1}{24}w_{\mathrm{norm}}$, implying an unconditional off-shell $O(a^2)$ no-go theorem, universal equation-of-motion lock-in $a_3 = -\frac{1}{24}$, absence of higher-temporal-derivative ghost branches (and strict reality of all propagator poles whenever the spatial kernel is positive definite on transverse modes), and a universal 3-basis representation in 4D whose Gauss-law cross-slab coupling satisfies $K_{\mathrm{eff},--}(\pi,\pi,0) = -24a_1$, forbidding strict Gaussian link reflection positivity for every dispersion-improved unit-hypercube action of any length. Second, we classify all $13$ $O(d,\Z)$ non-backtracking unit-hypercube orbits of length $\le 8$ in general $d \ge 4$, proving that non-negative 4D non-Abelian solutions exist with sharp maximal plaquette weight $\max c_0 = 1/3$ (certified by the unique Farkas dual $(1/3,-16,-24)$), headed by $S_{\mathrm{HC9}} = \frac{1}{3}S_0 + \frac{1}{72}S_9$ and $S_{\mathrm{HC11}} = \frac{1}{3}S_0 + \frac{1}{48}S_{11}$, and establishing exact length-$\le 8$ dimensional phase transitions at $d_c^{\mathrm{NA}}(8) = 6$ (non-Abelian) and $d_c^{\mathrm{Ab}}(8) = 9$ (pure $\Uone$). Third, we classify all 4D unit-hypercube $O(a^2)$-improved free gluon actions by a single parameter $\alpha_2 \in \R$ and prove via exact degree-$(2,2,2)$ Bernstein expansions that global marginal Gaussian link reflection positivity holds if and only if $\alpha_2 \ge 1/6$ (with degeneracies confined exclusively to the three face-diagonals $(\pi,\pi,0)$ and permutations for $\alpha_2 > 1/6$, and extending to the three Brillouin-zone edges $(p_1,\pi,\pi)$ at $\alpha_2 = 1/6$). This separates $S_{\mathrm{HC9}}$ ($\alpha_2 = 4/9 > 1/6$) from $S_{\mathrm{HC11}} \equiv_{\mathrm{free}} S_{\mathrm{HC7}}$ ($\alpha_2 = 0 < 1/6$) and places the out-of-plane Pythagorean $O(a^4)$-cancelling action $S_{\mathrm{HC}}(2/5)$ ($\alpha_2 = 8/45$) strictly inside the $\alpha_2 > 1/6$ regime. Fourth, retaining Gauss's law via one-cut temporal gauge fixing, we prove via a 12-edge joint-saturated spatial-chair observable that non-perturbative link reflection positivity fails at $O(\tilde{\beta}^2)$ across the family $c_0 S_0 + c_9 S_9 + c_{11} S_{11}$ with leading correlator $-\frac{\tilde{\beta}^2}{N^2}(\frac{1}{8}c_9^2 + \frac{1}{4}c_{11}^2)$ for all $\SU(N)$ ($N \ge 3$) and $\Uone$. Fifth, we certify 4D gluon dispersion values across canonical momenta and polarizations using dual interval arithmetic and establish a conditional weak-coupling stability margin on the dispersion-improved non-negative manifold. Algebraic, Farkas, Bernstein, exact-$\Q$, dual-interval, and nonlinear lattice checks are archived across four verification layers, including $27$ pure-\texttt{Init} Lean~4.36.0 lemmas with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-A central structural tension in constructive and numerical lattice gauge theory is the conflict between Symanzik $O(a^2)$ discretization improvement and non-perturbative positivity. The standard Wilson plaquette action \cite{Wilson1974} satisfies global classical coercivity, Osterwalder--Seiler site and link reflection positivity \cite{OsterwalderSeiler1978}, and real positive gluon dispersion across the entire Brillouin zone, but suffers from $O(a^2)$ discretization artifacts. Conversely, the tree-level $O(a^2)$-improved L\"uscher--Weisz (Symanzik) action \cite{Symanzik1983,LuscherWeisz1984,LuscherWeisz1985} adds $1 \times 2$ rectangular loops with negative weight $c_1 = -1/12$. Because these rectangles have temporal span $2$ and negative weight, the resulting transfer matrix is indefinite, reflection positivity is lost, and the free gluon propagator develops both a real unphysical ghost pole at $\vec{p} = 0$ ($E_{\mathrm{ghost}}(0) = \arccosh(7) \approx 2.6339$) and complex-conjugate ghost pairs for momenta above the collision threshold \cite{LuscherWeisz1984,MenottiPelissetto1987,Eriksson2026}.
+A central structural tension in constructive and numerical lattice gauge theory is the trade-off between Symanzik $O(a^2)$ discretization improvement and reflection positivity. The Wilson plaquette action \cite{Wilson1974} satisfies Osterwalder--Seiler site and link reflection positivity \cite{OsterwalderSeiler1978,MenottiPelissetto1987} and real positive gluon dispersion across the entire Brillouin zone, but carries $O(a^2)$ discretization errors. Conversely, the tree-level $O(a^2)$-improved L\"uscher--Weisz (Symanzik) action \cite{Symanzik1983,LuscherWeisz1984,LuscherWeisz1985} adds $1 \times 2$ rectangular loops with negative weight $c_{\mathrm{rect}} = -1/12$. Although tree-level Symanzik still satisfies classical Wilson coercivity (via the unitary triangle bound $\ell(UV) \le 2\ell(U)+2\ell(V)$, each plaquette belongs to four rectangles so $S_{\mathrm{rect}} \le 8 S_0$ and $S_{\mathrm{Sym}} = \frac{5}{3}S_0 - \frac{1}{12}S_{\mathrm{rect}} \ge S_0$), its temporal-span-$2$ rectangles destroy both site and link reflection positivity and introduce extra ghost poles in the free gluon propagator, including a real ghost pole at $\vec{p} = 0$ ($E_{\mathrm{ghost}}(0) = \arccosh(7) \approx 2.6339$) and complex-conjugate ghost pairs above the collision threshold \cite{LuscherWeisz1984,Eriksson2026}.
 
-One natural alternative is to restrict the action to loops confined inside a unit 4D hypercube $\{0,1\}^4$ (which automatically have temporal span at most $1$ and therefore enjoy Osterwalder--Seiler \emph{site} reflection positivity for every non-negative weight assignment $c_i \ge 0$ at all couplings $\beta > 0$ \cite{OsterwalderSeiler1978,MenottiPelissetto1987}). However, our recent companion monograph \cite{Eriksson2026} proved that among all unit-hypercube loops of length at most $6$ (plaquette, 6-link bent chair, and 6-link twisted parallelogram), no non-negative $O(a^2)$-improved action exists in any dimension $d \ge 4$, and even when negative weights are permitted on 6-link loops, tree-level link reflection positivity fails at the Brillouin-zone corner $(\pi,\pi,\pi)$.
+Restricting the action to loops inside a unit hypercube $\{0,1\}^d$ enforces temporal span at most $1$, which automatically preserves Osterwalder--Seiler \emph{site} reflection positivity on an even periodic torus at all couplings $\beta > 0$ for any finite real pure-gauge linear combination \cite{OsterwalderSeiler1978,MenottiPelissetto1987}, while requiring non-negative loop weights ($c_i \ge 0$) guarantees termwise positivity and immediate Wilson coercivity $S \ge c_0 S_0$. However, our companion study \cite{Eriksson2026} proved that among all unit-hypercube loops of length at most $6$ (plaquette, 6-link bent chair, and 6-link twisted loop), no non-negative non-Abelian $O(a^2)$-improved action exists in any dimension $d \ge 4$, and even signed 6-link actions violate Gaussian link reflection positivity at $(\pi,\pi,\pi)$.
 
-This raises five fundamental mathematical questions that we answer completely in the present paper:
+In this work we resolve five mathematical questions for unit-hypercube gauge actions:
 \begin{enumerate}
-\item What universal constraints govern \emph{all} temporal-span-$\le 1$ and unit-hypercube lattice gauge actions of \emph{arbitrary} loop length $2k$ and arbitrary real weights $c_{\mathcal{C}} \in \R$?
-\item Does extending unit-hypercube loops from length $6$ to length $8$ break the $d = 4$ all-positive no-go barrier, what is the sharp maximal plaquette weight $c_0$, and in what exact spacetime dimensions $d_c$ do non-Abelian and Abelian all-positive $O(a^2)$-improved actions cease to exist?
-\item Which 4D unit-hypercube $O(a^2)$-improved actions achieve global ghost-free, oscillation-free, real positive gluon dispersion and marginal Gaussian link reflection positivity across the entire 3D Brillouin zone?
-\item Do the optimal all-positive length-$8$ actions satisfy full non-perturbative \emph{link} reflection positivity at small $\beta > 0$, or does a sharp non-perturbative obstruction emerge once Gauss-law integration is retained exactly?
-\item How do the certified 4D dispersion spectra and $O(a^4)$ lattice artifacts of these all-positive ghost-free actions compare quantitatively against Wilson and Symanzik?
+\item What universal constraints govern all finite temporal-span-$\le 1$ and unit-hypercube lattice gauge actions of arbitrary loop length and arbitrary real weights?
+\item Does extending unit-hypercube loops to length $8$ yield non-negative non-Abelian $O(a^2)$-improved actions in $d = 4$, what is the sharp maximal plaquette weight $c_0$, and in what exact dimensions $d_c$ do length-$\le 8$ non-negative non-Abelian and Abelian actions cease to exist?
+\item Which 4D unit-hypercube $O(a^2)$-improved actions satisfy global marginal Gaussian link reflection positivity across the 3D Brillouin zone, and what is their exact degeneracy locus?
+\item Do the optimal non-negative length-$8$ actions satisfy non-perturbative \emph{link} reflection positivity at small coupling, or does an exact obstruction persist when Gauss's law is retained?
+\item How do the certified 4D dispersion branches, unit-normalized $O(a^4)$ null-wave eigenvalues, and conditional weak-coupling stability margins compare across canonical actions?
 \end{enumerate}
 
 \begin{table}[t]
 \centering
-\caption{Overview of the five main results and structural comparison across canonical 4D lattice gauge actions. ``Site-RP'' denotes Osterwalder--Seiler site reflection positivity at all $\beta > 0$; ``Gauss link-RP'' denotes global positive semidefiniteness of the Gauss-law Schur complement $K_{\mathrm{eff}}(\vec{p})$ on $[-\pi,\pi]^3$; ``$E(\vec{p})$'' indicates whether the free gluon dispersion is strictly real and positive everywhere away from the three face-diagonals; ``$\max |\Delta E|/|\vec{p}|$ at $(\pi,\pi,\pi)$'' is the certified relative dispersion error at the Brillouin-zone corner.}
+\caption{Structural comparison across canonical 4D lattice gauge actions. ``$c_i \ge 0$'' indicates non-negative loop weights (positive on occupied orbits); ``Site-RP'' denotes Osterwalder--Seiler site reflection positivity on an even torus (which holds for every real temporal-span-$\le 1$ pure-gauge action); ``No extra poles'' indicates absence of higher-temporal-derivative ghost branches (with all poles strictly real when $B_{\mathrm{sp}} \succ 0$ on $\hat{\vec{p}}^\perp$); ``Gauss link-RP'' denotes $K_{\mathrm{eff}}(\vec{p}) \succeq 0$ on $[-\pi,\pi]^3 \setminus \{0\}$; ``Non-pert.\ link-RP'' summarizes Theorem~\ref{thm:link_rp_obstruction} for $\SU(N)$ ($N \ge 3$) and $\Uone$.}
 \label{tab:overview}
 \renewcommand{\arraystretch}{1.15}
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{2.1pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-Action & $c_i \ge 0$ & $O(a^2)$ & Site-RP & Ghost-free & Gauss link-RP & Non-pert.\ link-RP & Err.\ $(\pi,\pi,\pi)$ \\
+Action & $c_i \ge 0$ & $O(a^2)$ & Site-RP & No extra poles & Gauss link-RP & Non-pert.\ link-RP & $E(\pi,\pi,\pi)$ \\
 \midrule
-Wilson $S_0$ & Yes ($c_0=1$) & No & All $\beta$ & Yes & Strict ($>0$) & All $\beta$ & $51.59\%$ \\
+Wilson $S_0$ & Yes ($c_0=1$) & No & All $\beta$ & Yes (real) & Strict ($>0$) & All $\beta$ & $2.6339$ ($51.6\%$) \\
 Symanzik (LW) & No ($c_1=-\frac{1}{12}$) & Yes & No & No (complex) & No & No & Complex pair \\
-6-link HC \cite{Eriksson2026} & No ($d_c=4$) & Yes & No & Yes & No ($\alpha_2=0$) & No & Oscill.\ ($+i\pi$) \\
-$S_{\mathrm{HC11}}$ ($\alpha_2=0$) & Yes ($c_0=\frac{1}{3}$) & Yes & All $\beta$ & Yes & No ($\alpha_2<\frac{1}{6}$) & Fails $O(\tilde{\beta}^2)$ & Oscill.\ ($+i\pi$) \\
-$S_{\mathrm{HC9}}$ ($\alpha_2=\frac{4}{9}$) & Yes ($c_0=\frac{1}{3}$) & Yes & All $\beta$ & Yes & Marginal ($\ge 0$) & Fails $O(\tilde{\beta}^2)$ & $59.44\%$ (real) \\
-$S_{\mathrm{HC}}(2/5)$ ($\alpha_2=\frac{8}{45}$) & Yes ($c_0=\frac{1}{3}$) & Yes & All $\beta$ & Yes & Marginal ($\ge 0$) & Fails $O(\tilde{\beta}^2)$ & $\mathbf{4.36\%}$ (real) \\
+6-link HC \cite{Eriksson2026} & No (NA, $d \ge 4$) & Yes & All $\beta$ & Yes (real) & No ($\alpha_2=0$) & No & Oscill.\ ($+i\pi$) \\
+$S_{\mathrm{HC11}}$ ($\alpha_2=0$) & Yes ($c_0=\frac{1}{3}$) & Yes & All $\beta$ & Yes (real) & No ($\alpha_2<\frac{1}{6}$) & Fails $O(\tilde{\beta}^2)$ & Oscill.\ ($+i\pi$) \\
+$S_{\mathrm{HC9}}$ ($\alpha_2=\frac{4}{9}$) & Yes ($c_0=\frac{1}{3}$) & Yes & All $\beta$ & Yes (real) & Marginal ($\ge 0$) & Fails $O(\tilde{\beta}^2)$ & $2.2072$ ($59.4\%$) \\
+$S_{\mathrm{HC}}(2/5)$ ($\alpha_2=\frac{8}{45}$) & Yes ($c_0=\frac{1}{3}$) & Yes & All $\beta$ & Yes (real) & Marginal ($\ge 0$) & Fails $O(\tilde{\beta}^2)$ & $5.2040$ ($4.36\%$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:overview} summarizes the structural landscape uncovered by Theorems~\ref{thm:universal}--\ref{thm:dispersion}. Beyond answering all five questions with exact analytical proofs, every algebraic identity, Farkas dual, Bernstein decomposition, Weingarten index-loop contraction, and numerical dispersion interval is independently cross-checked across four verification layers (Section~\ref{sec:verification} and Appendix~\ref{app:concordance}), including $27$ pure-\texttt{Init} Lean~4.36.0 theorems with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero \texttt{native\_decide}.
+Table~\ref{tab:overview} summarizes the structural landscape established by Theorems~\ref{thm:universal}--\ref{thm:dispersion}. Section~\ref{sec:verification} and Appendix~\ref{app:concordance} document the exact scope of each of the four verification layers and distinguish formalized algebraic consequences from exact computations, numerical checks, and analytical arguments.
 
 \section{Lattice Gauge Actions, Dimension-6 Basis, and Reflection Positivity}
 \label{sec:setup}
 
-Let $\Lambda = (\Z/L\Z)^d$ be a $d$-dimensional hypercubic lattice ($d \ge 4$, $L$ even) with link variables $U_\mu(x) \in G$, where $G$ is $\SU(N)$ ($N \ge 2$) or $\Uone$ ($N = 1$). A closed lattice loop $\mathcal{C}$ of length $2k$ is a sequence of directed lattice steps $(a_1, s_1), \dots, (a_{2k}, s_{2k})$ with $a_r \in \{0,\dots,d-1\}$, $s_r \in \{\pm 1\}$, returning to its starting vertex. We say $\mathcal{C}$ is \emph{non-backtracking} if consecutive steps (cyclically) never satisfy $a_{r+1} = a_r$ and $s_{r+1} = -s_r$, and \emph{simple} if all $2k$ vertices visited are distinct. We say $\mathcal{C}$ is a \emph{unit-hypercube loop} if its vertex set is contained in a translate of $\{0,1\}^d$, and has \emph{temporal span at most $1$} if $\max_{v \in \mathcal{C}} v_0 - \min_{v \in \mathcal{C}} v_0 \le 1$. Clearly every unit-hypercube loop has temporal span at most $1$, while the converse is false (a spatial $1 \times 2$ rectangle in the $(1,2)$ plane has temporal span $0$ but spatial span $2$).
+Let $\Lambda = (\Z/L\Z)^d$ be a $d$-dimensional hypercubic torus ($d \ge 4$, $L \ge 4$ even) with link variables $U_\mu(x) \in G$, where $G$ is $\SU(N)$ ($N \ge 2$) or $\Uone$ ($N = 1$). A closed lattice loop $\mathcal{C}$ of length $2k$ is a finite cyclic sequence of directed steps $(a_1, s_1), \dots, (a_{2k}, s_{2k})$ with $a_r \in \{0,\dots,d-1\}$ and $s_r \in \{\pm 1\}$ returning to its basepoint. A loop is \emph{non-backtracking} if consecutive steps (cyclically) never satisfy $a_{r+1} = a_r$ and $s_{r+1} = -s_r$, \emph{simple} if all $2k$ visited vertices are distinct, a \emph{unit-hypercube loop} if its vertices lie in a translate of $\{0,1\}^d$, and of \emph{temporal span at most $1$} if $\max_{v \in \mathcal{C}} v_0 - \min_{v \in \mathcal{C}} v_0 \le 1$.
 
-For each $O(d,\Z)$-orbit $\mathcal{O}_i$ of unoriented closed loops anchored per lattice site (counting each unoriented geometric loop once per translate), define the normalized orbit action
+For each $O(d,\Z)$-orbit $\mathcal{O}_i$ of unoriented closed loops anchored per lattice site (counting each unoriented geometric loop once per translate), define the dimensionless orbit action
 \begin{equation}
   S_i[U] = \sum_{x \in \Lambda} \sum_{\mathcal{C} \in \mathcal{O}_i(x)} \left(1 - \frac{1}{N}\RePart\Tr W(\mathcal{C})\right),
 \end{equation}
-where $W(\mathcal{C})$ is the ordered product of link variables around $\mathcal{C}$, and consider general linear combinations $S[U] = \sum_i c_i S_i[U]$ with $c_i \in \R$. For a smooth continuum gauge field $A_\mu(x) \in \mathfrak{g}$ (anti-Hermitian, with $U_\mu(x) = \mathcal{P}\exp\int_0^a A_\mu(x + s\hat{e}_\mu)\,ds$ and field strength $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$), the classical small-$a$ expansion of any $O(d,\Z)$-invariant action takes the L\"uscher--Weisz dimension-6 form \cite{LuscherWeisz1984,CurciMenottiPaffuti1983}
+and consider finite linear combinations $S[U] = \sum_i c_i S_i[U]$ with $c_i \in \R$. For a smooth anti-Hermitian gauge field $A_\mu(x) \in \mathfrak{g}$ ($U_\mu(x) = \mathcal{P}\exp\int_0^a A_\mu(x + s\hat{e}_\mu)\,ds$, $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$), the classical small-$a$ expansion of any finite $O(d,\Z)$-invariant action takes the L\"uscher--Weisz dimension-6 form \cite{LuscherWeisz1984,CurciMenottiPaffuti1983}
 \begin{equation}
-  S[U] = \frac{1}{N} \int d^d x \left[ w_{\mathrm{norm}}\,\mathcal{L}_4 + a^2 \left( a_1\,\mathcal{I}_1 + a_2\,\mathcal{I}_2 + a_3\,\mathcal{I}_3 \right) + O(a^4) \right],
+  S[U] = \frac{a^{4-d}}{N} \int d^d x \left[ w_{\mathrm{norm}}\,\mathcal{L}_4 + a^2 \left( a_1\,\mathcal{I}_1 + a_2\,\mathcal{I}_2 + a_3\,\mathcal{I}_3 \right) + O(a^4) \right],
   \label{eq:symanzik_exp}
 \end{equation}
 where
@@ -115,17 +115,27 @@ where
   \mathcal{I}_2 &= -\sum_{\mu,\nu,\rho} \Tr\big((D_\mu F_{\nu\rho})^2\big), &
   \mathcal{I}_3 &= -\sum_{\nu} \Tr\left(\Big(\sum_\mu D_\mu F_{\mu\nu}\Big)^2\right).
 \end{align}
-By the Bianchi identity $D_\mu F_{\nu\rho} + D_\nu F_{\rho\mu} + D_\rho F_{\mu\nu} = 0$ and integration by parts, $\mathcal{I}_2 = 2\mathcal{I}_3 - 4\mathcal{C}_3$ where $\mathcal{C}_3 = \sum_{\mu,\nu,\rho} \Tr(F_{\mu\nu} F_{\nu\rho} F_{\rho\mu})$ vanishes identically for Abelian gauge fields ($\Uone$). Thus:
+By the Bianchi identity $D_\mu F_{\nu\rho} + D_\nu F_{\rho\mu} + D_\rho F_{\mu\nu} = 0$ and integration by parts, with anti-Hermitian $F_{\mu\nu}$ and $\mathcal{C}_3 = \sum_{\mu,\nu,\rho} \Tr(F_{\mu\nu} F_{\nu\rho} F_{\rho\mu})$, the integrated invariants obey
+\begin{equation}
+  \int d^d x\,\mathcal{I}_2 = 2\int d^d x\,\mathcal{I}_3 + 4\int d^d x\,\mathcal{C}_3
+  \label{eq:bianchi}
+\end{equation}
+(for instance, on the constant $\SU(2)$ background $A_0 = i\sigma_1, A_1 = i\sigma_2, A_2 = i\sigma_3, A_3 = 0$, direct calculation gives $(\mathcal{I}_2, \mathcal{I}_3, \mathcal{C}_3) = (384, 384, -96)$, satisfying $384 = 2\cdot 384 + 4(-96)$). Since $\mathcal{C}_3 \equiv 0$ for $\Uone$:
 \begin{itemize}
-\item \emph{Non-Abelian on-shell $O(a^2)$ improvement} requires $w_{\mathrm{norm}} = 1$, $a_1 = 0$, and $a_2 = 0$ (since $\mathcal{I}_3$ vanishes on the classical Yang--Mills equations of motion $D_\mu F_{\mu\nu} = 0$ and is absorbed by a local $O(a^2)$ field redefinition \cite{LuscherWeisz1984}).
+\item \emph{Non-Abelian on-shell $O(a^2)$ improvement} requires $w_{\mathrm{norm}} = 1$, $a_1 = 0$, and $a_2 = 0$ ($\mathcal{I}_3$ vanishes on the Yang--Mills equations of motion $D_\mu F_{\mu\nu} = 0$ \cite{LuscherWeisz1984}).
 \item \emph{Off-shell $O(a^2)$ improvement} additionally requires $a_3 = 0$.
-\item \emph{Abelian ($\Uone$) on-shell $O(a^2)$ improvement} requires only $w_{\mathrm{norm}} = 1$ and $a_1 = 0$ (since $\mathcal{I}_2 = 2\mathcal{I}_3$ in $\Uone$).
+\item \emph{Abelian ($\Uone$) on-shell $O(a^2)$ improvement} requires only $w_{\mathrm{norm}} = 1$ and $a_1 = 0$.
 \end{itemize}
 For the Wilson plaquette orbit $\mathcal{O}_0$, $w_{\mathrm{norm}} = 1$, $a_1 = -\frac{1}{24}$, and $a_2 = a_3 = 0$.
 
-On an even torus $\Lambda = (\Z/L\Z)^d$, let $\Theta_0$ denote Osterwalder--Seiler \emph{site reflection} across the hyperplane $x_0 = 0$, and let $\Theta_{1/2}$ denote \emph{link reflection} across the half-integer hyperplane $x_0 = \frac{1}{2}$ \cite{OsterwalderSeiler1978,MenottiPelissetto1987}. An action $S$ is \emph{site reflection positive} (site-RP) at coupling $\beta > 0$ if $\langle F\,\Theta_0 F \rangle_\beta \ge 0$ for all observables $F$ supported on $x_0 \ge 0$, and \emph{link reflection positive} (link-RP) if $\langle F\,\Theta_{1/2} F \rangle_\beta \ge 0$ for all observables $F$ supported on $x_0 \ge 1$. For any action supported strictly on temporal-span-$\le 1$ loops with $c_i \ge 0$, no loop crosses the $x_0 = 0$ hyperplane, so $S = S_+ + \Theta_0 S_+$ decouples across $x_0 = 0$ and Osterwalder--Seiler site-RP holds identically at all $\beta > 0$ \cite{OsterwalderSeiler1978,MenottiPelissetto1987}. In particular, the square of the two-slice transfer matrix is positive semidefinite, guaranteeing exact even-step Bachas concavity \cite{Bachas1985} and monotone effective masses on even time separations $t = 2, 4, 6, \dots$
+On the even periodic torus $\Lambda = (\Z/L\Z)^d$, define two standard Osterwalder--Seiler reflections \cite{OsterwalderSeiler1978,MenottiPelissetto1987}:
+\begin{itemize}
+\item \emph{Site reflection $\Theta_0$:} reflects across the site hyperplanes $x_0 = 0$ and $x_0 = L/2$ via $x_0 \mapsto -x_0 \pmod L$, partitioning $\Lambda$ into the positive half-lattice $\Lambda_+^{(0)} = \{0 \le x_0 \le L/2\}$ (boundary slices $x_0 \in \{0, L/2\}$) and $\Lambda_-^{(0)} = \{L/2 \le x_0 \le L\}$. On link variables, $(\theta_0 U)_j(x_0,\vec{x}) = U_j(-x_0,\vec{x})$ for spatial links $j \ge 1$ and $(\theta_0 U)_0(x_0,\vec{x}) = U_0(-x_0-1,\vec{x})^\dagger$ for temporal links. The antilinear operator $\Theta_0$ acts on observables $F$ supported on links inside $\Lambda_+^{(0)}$ by $(\Theta_0 F)[U] = \overline{F[\theta_0 U]}$. An action is \emph{site reflection positive} (site-RP) at $\beta > 0$ if $\langle F\,\Theta_0 F \rangle_\beta \ge 0$ for all such $F$.
+\item \emph{Link reflection $\Theta_{1/2}$:} reflects across the two half-integer hyperplanes $x_0 = \frac{1}{2}$ and $x_0 = \frac{L+1}{2}$, mapping $x_0 \mapsto 1 - x_0 \pmod L$, with positive half-lattice $\Lambda_+^{(1/2)} = \{1 \le x_0 \le L/2\}$ (containing no crossing temporal links at $x_0 = 0$ or $x_0 = L/2$), $(\theta_{1/2} U)_j(x_0,\vec{x}) = U_j(1 - x_0,\vec{x})$, $(\theta_{1/2} U)_0(x_0,\vec{x}) = U_0(-x_0,\vec{x})^\dagger$, and $(\Theta_{1/2} F)[U] = \overline{F[\theta_{1/2} U]}$ for observables supported strictly on links inside $\Lambda_+^{(1/2)}$. An action is \emph{link reflection positive} (link-RP) at $\beta > 0$ if $\langle F\,\Theta_{1/2} F \rangle_\beta \ge 0$ for all such $F$.
+\end{itemize}
+For any finite pure-gauge action supported strictly on temporal-span-$\le 1$ loops with \emph{any} real weights $c_i \in \R$, no loop crosses the site-reflection cuts $x_0 = 0$ or $x_0 = L/2$. Therefore the action splits cleanly as $S[U] = S_+[U] + S_+[\theta_0 U] + S_{\mathrm{bdry}}[U_{\mathrm{bdry}}]$, where $S_+$ depends only on links in $\Lambda_+^{(0)}$ and $S_{\mathrm{bdry}}$ depends only on links strictly inside the reflection hyperplanes $x_0 \in \{0, L/2\}$. Conditioning on the boundary links $U_{\mathrm{bdry}}$ produces $\langle F\,\Theta_0 F \rangle_\beta = \int dU_{\mathrm{bdry}}\,e^{-\beta S_{\mathrm{bdry}}}\,\big|\int dU_+\,F(U_+, U_{\mathrm{bdry}})\,e^{-\beta S_+}\big|^2 \ge 0$ identically at all $\beta > 0$ \cite{OsterwalderSeiler1978,MenottiPelissetto1987}. In particular, site-RP guarantees that the squared two-slice transfer matrix is positive semidefinite, implying even-step Bachas concavity \cite{Bachas1985} and monotone effective masses at even separations $t = 2, 4, 6, \dots$ What distinguishes non-negative weights ($c_i \ge 0$) with $c_0 > 0$ from signed temporal-span-$\le 1$ actions is termwise positivity, immediate Wilson coercivity $S \ge c_0 S_0$, and (for $\alpha_2 \ge \frac{1}{6}$) global marginal Gaussian link-RP.
 
-To analyze link-RP in the weak-coupling (Gaussian) regime, expand $U_\mu(x) = \exp(i g a A_\mu(x))$ to quadratic order. In midpoint-symmetric Fourier conventions $\hat{k}_\mu = 2\sin(k_\mu/2)$ and $u_\mu = \sin^2(k_\mu/2) = \hat{k}_\mu^2/4 \in [0,1]$, the quadratic action is $S^{(2)} = \frac{1}{2}\int_{[-\pi,\pi]^d} \frac{d^d k}{(2\pi)^d} A_\mu(-k) M_{\mu\nu}(k) A_\nu(k)$ with $M(k) \hat{k} = 0$. Whenever $S$ has temporal span at most $1$, $M(k)$ is strictly linear in $\hat{k}_0^2 = 2(1 - \cos k_0)$:
+To analyze link-RP in the weak-coupling (Gaussian) regime, expand $U_\mu(x) = \exp(i g a A_\mu(x))$ to quadratic order. Using midpoint-symmetric Fourier phases $A_\mu(x) = \int_{[-\pi,\pi]^d} \frac{d^d k}{(2\pi)^d} e^{i k \cdot (x + \hat{e}_\mu/2)} \tilde{A}_\mu(k)$, with $\hat{k}_\mu = 2\sin(k_\mu/2)$ and $u_\mu = \sin^2(k_\mu/2) = \hat{k}_\mu^2/4 \in [0,1]$, the quadratic action is $S^{(2)} = \frac{1}{2}\int_{[-\pi,\pi]^d} \frac{d^d k}{(2\pi)^d} \tilde{A}_\mu(-k) M_{\mu\nu}(k) \tilde{A}_\nu(k)$ with Ward identity $M(k)\hat{k} = 0$. Whenever $S$ has temporal span at most $1$, $M(k)$ is strictly affine in $\hat{k}_0^2 = 2(1 - \cos k_0)$:
 \begin{equation}
   M(k_0, \vec{p}) =
   \begin{pmatrix}
@@ -134,40 +144,43 @@ To analyze link-RP in the weak-coupling (Gaussian) regime, expand $U_\mu(x) = \e
   \end{pmatrix}.
   \label{eq:M_block}
 \end{equation}
-Integrating out the non-dynamical temporal gauge component $A_0(k)$ (exact Gaussian Gauss-law projection on $\sigma_{00}(\vec{p}) > 0$) yields the effective $3 \times 3$ spatial quadratic form
+Integrating out $A_0(k)$ on $\sigma_{00}(\vec{p}) > 0$ (exact Gaussian Gauss-law projection) yields the effective $3 \times 3$ spatial quadratic form
 \begin{equation}
   M_{\mathrm{eff}}(k_0, \vec{p}) = B_{\mathrm{sp}}(\vec{p}) + \hat{k}_0^2\,K_{\mathrm{eff}}(\vec{p}),
   \qquad
   K_{\mathrm{eff}}(\vec{p}) = A_{\mathrm{sp}}(\vec{p}) - \frac{v(\vec{p}) v(\vec{p})^T}{\sigma_{00}(\vec{p})},
   \label{eq:K_eff}
 \end{equation}
-which is transverse to $\hat{\vec{p}}$ ($K_{\mathrm{eff}}(\vec{p})\hat{\vec{p}} = 0$, $B_{\mathrm{sp}}(\vec{p})\hat{\vec{p}} = 0$). Since $\hat{k}_0^2 = 2 - 2\cos k_0$, the operator $K_{\mathrm{eff}}(\vec{p})$ is precisely the Gauss-law-reduced cross-slab nearest-neighbor temporal coupling matrix between slices $x_0 = 0$ and $x_0 = 1$.
+satisfying $K_{\mathrm{eff}}(\vec{p})\hat{\vec{p}} = 0$ and $B_{\mathrm{sp}}(\vec{p})\hat{\vec{p}} = 0$. Since $\hat{k}_0^2 = 2 - 2\cos k_0$, $K_{\mathrm{eff}}(\vec{p})$ is the Gauss-law-reduced nearest-neighbor cross-slab temporal coupling between $x_0 = 0$ and $x_0 = 1$.
 
 \begin{definition}[Strict and Marginal Gaussian Link-RP]
-A temporal-span-$\le 1$ 4D lattice gauge action satisfies \emph{marginal Gaussian link-RP} if $\sigma_{00}(\vec{p}) > 0$, $B_{\mathrm{sp}}(\vec{p}) \succeq 0$ (strictly positive on $\hat{\vec{p}}^\perp$), and $K_{\mathrm{eff}}(\vec{p}) \succeq 0$ for all $\vec{p} \in [-\pi,\pi]^3 \setminus \{0\}$. It satisfies \emph{strict Gaussian link-RP} if in addition $K_{\mathrm{eff}}(\vec{p})$ is strictly positive definite on $\hat{\vec{p}}^\perp$ for all $\vec{p} \in [-\pi,\pi]^3 \setminus \{0\}$.
+A temporal-span-$\le 1$ 4D lattice gauge action satisfies \emph{marginal Gaussian link-RP} if $\sigma_{00}(\vec{p}) > 0$, $B_{\mathrm{sp}}(\vec{p})$ is strictly positive definite on $\hat{\vec{p}}^\perp$, and $K_{\mathrm{eff}}(\vec{p}) \succeq 0$ for all $\vec{p} \in [-\pi,\pi]^3 \setminus \{0\}$. It satisfies \emph{strict Gaussian link-RP} if in addition $K_{\mathrm{eff}}(\vec{p}) \succ 0$ on $\hat{\vec{p}}^\perp$ for all $\vec{p} \in [-\pi,\pi]^3 \setminus \{0\}$.
 \end{definition}
 
-When $K_{\mathrm{eff}}(\vec{p}) \succ 0$ on $\hat{\vec{p}}^\perp$, the generalized eigenvalue equation $B_{\mathrm{sp}}(\vec{p})\epsilon = (2\cosh E - 2) K_{\mathrm{eff}}(\vec{p})\epsilon$ yields strictly real positive energies $E(\vec{p}) \in (0,\infty)$ (no ghosts and no $(-1)^t$ oscillatory branches). If $K_{\mathrm{eff}}(\vec{p})$ has a negative eigenvalue on $\hat{\vec{p}}^\perp$, then $\cosh E < 1$ (and for $B_{\mathrm{sp}} > 2|K_{\mathrm{eff}}|$, $\cosh E < -1$), producing an oscillatory transfer-matrix eigenvalue $-\exp(-E_{\mathrm{re}}) < 0$ ($E = E_{\mathrm{re}} + i\pi$) and violating Gaussian link-RP.
+On the 2D transverse subspace $\hat{\vec{p}}^\perp$ (writing $B_T, K_T$ for the $2 \times 2$ restrictions of $B_{\mathrm{sp}}, K_{\mathrm{eff}}$), the propagator poles are determined by the generalized eigenproblem
+\begin{equation}
+  B_T(\vec{p})\,\epsilon = (2\cosh E - 2)\,K_T(\vec{p})\,\epsilon \qquad (\hat{k}_0^2 = 2 - 2\cosh E).
+  \label{eq:gen_eig}
+\end{equation}
+When $B_T \succ 0$ and $K_T \succ 0$, both generalized eigenvalues satisfy $\cosh E > 1$, yielding two strictly real positive energies $E(\vec{p}) \in (0,\infty)$. When $B_T \succ 0$ and $K_T$ has a negative eigenvalue, the corresponding real generalized eigenvalue satisfies $\cosh E = 1 - \frac{\epsilon^T B_T \epsilon}{2|\epsilon^T K_T \epsilon|} < 1$; whenever $\epsilon^T B_T \epsilon > 4|\epsilon^T K_T \epsilon|$, $\cosh E < -1$, producing an oscillatory transfer-matrix eigenvalue $-e^{-E_{\mathrm{re}}} < 0$ ($E = E_{\mathrm{re}} + i\pi$) and violating Gaussian link-RP.
 
-\section{Theorem 1: Universal Conservation Law, Ghost-Freedom, and Marginal Link-RP Ceiling}
+\section{Theorem 1: Universal Conservation Law, Propagator Structure, and Marginal Link-RP Ceiling}
 \label{sec:thm1}
 
-Our first theorem holds for \emph{every} temporal-span-$\le 1$ action of arbitrary loop length $2k$ and arbitrary signed real weights $c_{\mathcal{C}} \in \R$.
-
-\begin{theorem}[Universal Temporal-Span-$\le 1$ Conservation Law, Ghost-Freedom, and Unit-Hypercube Marginal Link-RP Ceiling]
+\begin{theorem}[Universal Temporal-Span-$\le 1$ Conservation Law, Propagator Pole Structure, and 4D Unit-Hypercube Marginal Link-RP Ceiling]
 \label{thm:universal}
-Let $S = \sum_{\mathcal{C}} c_{\mathcal{C}} S_{\mathcal{C}}$ be any $O(d,\Z)$-invariant lattice gauge action ($d \ge 4$) with arbitrary real weights $c_{\mathcal{C}} \in \R$ and arbitrary finite loop lengths $2k$ such that every loop $\mathcal{C}$ has temporal span at most $1$. Then:
+Let $S = \sum_{\mathcal{C}} c_{\mathcal{C}} S_{\mathcal{C}}$ be any finite $O(d,\Z)$-invariant lattice gauge action ($d \ge 4$) with arbitrary real weights $c_{\mathcal{C}} \in \R$ and arbitrary finite loop lengths such that every loop $\mathcal{C}$ has temporal span at most $1$. Then:
 \begin{enumerate}
-\item \emph{(Universal Conservation Law)} The dimension-4 and dimension-6 continuum coefficients in \eqref{eq:symanzik_exp} satisfy the exact identity
+\item \emph{(Universal Conservation Law)} The continuum coefficients in \eqref{eq:symanzik_exp} satisfy the exact linear identity
 \begin{equation}
   a_1 + 2a_2 + a_3 = -\frac{1}{24}\,w_{\mathrm{norm}}.
   \label{eq:conservation_law}
 \end{equation}
-\item \emph{(Universal Off-Shell No-Go and EOM Lock-In)} No normalized ($w_{\mathrm{norm}} = 1$) temporal-span-$\le 1$ action of any loop length can achieve off-shell $O(a^2)$ improvement ($a_1 = a_2 = a_3 = 0$). Every on-shell $O(a^2)$-improved temporal-span-$\le 1$ action ($w_{\mathrm{norm}} = 1$, $a_1 = a_2 = 0$) has its equation-of-motion coefficient rigidly locked to $a_3 = -\frac{1}{24}$.
-\item \emph{(Universal Ghost-Freedom)} For every temporal-span-$\le 1$ action, $M(k_0,\vec{p})$ has the exact $\hat{k}_0^2$-linear block form \eqref{eq:M_block}. Consequently, the free gluon dispersion equation is linear in $\cosh E$ for each polarization, admitting \emph{zero} tree-level complex or real ghost poles anywhere in the Brillouin zone.
-\item \emph{(Universal 3-Basis Representation and Marginal Gaussian Link-RP Ceiling in 4D)} If in addition $d = 4$ and every loop $\mathcal{C}$ lies inside a unit hypercube $\{0,1\}^4$ (of arbitrary length $2k$ and arbitrary real weights), then the quadratic gluon action has the exact three-parameter form
+\item \emph{(Universal Off-Shell No-Go and EOM Lock-In)} No normalized ($w_{\mathrm{norm}} = 1$) temporal-span-$\le 1$ action of any loop length can achieve off-shell $O(a^2)$ improvement ($a_1 = a_2 = a_3 = 0$). Every on-shell $O(a^2)$-improved temporal-span-$\le 1$ action ($w_{\mathrm{norm}} = 1$, $a_1 = a_2 = 0$) has its equation-of-motion coefficient locked to $a_3 = -\frac{1}{24}$.
+\item \emph{(Propagator Degree Reduction and Conditional Pole Reality)} For every temporal-span-$\le 1$ action, $M(k_0,\vec{p})$ has the $\hat{k}_0^2$-affine block form \eqref{eq:M_block}. On any momentum $\vec{p} \in [-\pi,\pi]^3 \setminus \{0\}$ with $\sigma_{00}(\vec{p}) > 0$, the gauge-reduced dispersion polynomial $\det(B_T(\vec{p}) + \hat{k}_0^2 K_T(\vec{p})) = 0$ has degree at most $2$ in $\hat{k}_0^2$, admitting zero additional higher-temporal-derivative ghost branches. Moreover, whenever $B_T(\vec{p}) \succ 0$ (which holds globally for every 4D unit-hypercube action with $\alpha_2 > -\frac{1}{3}$ and every normalized action with $c_i \ge 0, c_0 > 0$), all generalized eigenvalues $\hat{k}_0^2$ are \emph{strictly real} (zero complex-conjugate poles anywhere in the Brillouin zone), and they yield strictly real positive energies $E(\vec{p}) \in (0,\infty)$ (no oscillatory $+i\pi$ branches) if and only if $K_T(\vec{p}) \succ 0$.
+\item \emph{(Universal 3-Basis Representation and Marginal Gaussian Link-RP Ceiling in 4D)} If in addition $d = 4$ and every loop $\mathcal{C}$ lies inside a unit hypercube $\{0,1\}^4$ (of arbitrary finite length and arbitrary real weights), then in midpoint-symmetric link conventions the quadratic gluon action takes the exact three-parameter form
 \begin{equation}
-  2 S^{(2)}(k) = \sum_{0 \le \mu < \nu \le 3} \Big(\alpha_0 + \alpha_1 (u_\rho + u_\sigma) + \alpha_2\,u_\rho u_\sigma\Big)\,\big|\hat{k}_\mu A_\nu(k) - \hat{k}_\nu A_\mu(k)\big|^2,
+  2 S^{(2)}(k) = \sum_{0 \le \mu < \nu \le 3} \Big(\alpha_0 + \alpha_1 (u_\rho + u_\sigma) + \alpha_2\,u_\rho u_\sigma\Big)\,\big|\hat{k}_\mu \tilde{A}_\nu(k) - \hat{k}_\nu \tilde{A}_\mu(k)\big|^2,
   \label{eq:3basis}
 \end{equation}
 where $\{\rho,\sigma\} = \{0,1,2,3\} \setminus \{\mu,\nu\}$, $\alpha_0 = w_{\mathrm{norm}}$, and
@@ -182,83 +195,90 @@ Furthermore, the Gauss-law cross-slab coupling $K_{\mathrm{eff}}(\vec{p})$ obeys
   K_{\mathrm{eff},--}(\pi,\pi,0) &= \alpha_0 + 3\alpha_1 = -24 a_1,
   \label{eq:face_diag_universal}
 \end{align}
-where $K_{\mathrm{eff},\perp}$ acts on the two transverse modes $(0,1,0),(0,0,1)$ and $K_{\mathrm{eff},--}$ is the in-plane antisymmetric eigenvalue on $\frac{1}{\sqrt{2}}(1,-1,0)$. In particular, every dispersion-improved ($a_1 = 0$) 4D unit-hypercube action of any loop length has $K_{\mathrm{eff},--}(\pi,\pi,0) \equiv 0$ identically, forbidding strict Gaussian link-RP.
+where $K_{\mathrm{eff},\perp}$ acts on $(0,1,0), (0,0,1)$ and $K_{\mathrm{eff},--}$ is the in-plane antisymmetric eigenvalue on $\frac{1}{\sqrt{2}}(1,-1,0)$. In particular, every dispersion-improved ($a_1 = 0$) 4D unit-hypercube action of any loop length has $K_{\mathrm{eff},--}(\pi,\pi,0) \equiv 0$, forbidding strict Gaussian link-RP.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\emph{Part 1.} Consider the smooth purely temporal Abelian plane wave $A_1(x) = \varepsilon \cos(\omega x_0)\,T$ (with $A_\mu \equiv 0$ for $\mu \neq 1$, $\Tr(T^2) = -N$) on a $d$-dimensional torus. On this background, $F_{01} = -\varepsilon\omega \sin(\omega x_0)\,T$ is the only non-vanishing field-strength component, $D_0 F_{01} = -\varepsilon\omega^2 \cos(\omega x_0)\,T$, and all spatial derivatives vanish. Direct substitution into \eqref{eq:symanzik_exp} gives
+\emph{Part 1.} Consider the smooth purely temporal Abelian wave $A_1(x) = \varepsilon \cos(\omega x_0)\,T$ ($A_\mu \equiv 0$ for $\mu \neq 1$, anti-Hermitian generator $T$ normalized to $\Tr(T^2) = -N$) on a continuum torus of volume $V$. Here $F_{01} = -\varepsilon\omega \sin(\omega x_0)\,T$ is the sole non-vanishing field-strength component and $D_0 F_{01} = -\varepsilon\omega^2 \cos(\omega x_0)\,T$. Including the trace factor $\Tr(T^2) = -N$ prior to the outer $1/N$ in \eqref{eq:symanzik_exp} gives
 \begin{equation}
-  \mathcal{L}_4 = \frac{1}{2}\varepsilon^2\omega^2 \sin^2(\omega x_0), \qquad
-  \mathcal{I}_1 = \mathcal{I}_3 = \varepsilon^2\omega^4 \cos^2(\omega x_0), \qquad
-  \mathcal{I}_2 = 2\varepsilon^2\omega^4 \cos^2(\omega x_0),
+  \mathcal{L}_4 = \frac{N}{2}\varepsilon^2\omega^2 \sin^2(\omega x_0), \qquad
+  \mathcal{I}_1 = \mathcal{I}_3 = N\varepsilon^2\omega^4 \cos^2(\omega x_0), \qquad
+  \mathcal{I}_2 = 2N\varepsilon^2\omega^4 \cos^2(\omega x_0),
 \end{equation}
-so the spatial average of the continuum expansion \eqref{eq:symanzik_exp} is
+so the spatial average of \eqref{eq:symanzik_exp} (at $O(\varepsilon^2)$) is
 \begin{equation}
-  \langle S \rangle = \frac{1}{4}\varepsilon^2\omega^2 \left[ w_{\mathrm{norm}} + 2 a^2 \omega^2 (a_1 + 2a_2 + a_3) + O(a^4) \right].
+  \langle S \rangle = \frac{a^{4-d} V}{4}\varepsilon^2\omega^2 \Big[ w_{\mathrm{norm}} + 2 a^2 \omega^2 (a_1 + 2a_2 + a_3) + O(a^4) \Big].
   \label{eq:wave_cont}
 \end{equation}
-On the lattice, every loop $\mathcal{C}$ of temporal span at most $1$ lies between two adjacent time slices $t$ and $t+1$. Because $A_0 = A_2 = \dots = A_{d-1} = 0$ and $A_1$ depends only on $x_0$, the Abelian loop phase around $\mathcal{C}$ is an integer linear combination of the single-link phases at $x_0 = t$ and $x_0 = t+1$:
+On the lattice, every temporal-span-$\le 1$ loop $\mathcal{C}$ occupies at most two adjacent time slices $t$ and $t+1$. Because $A_0 = A_2 = \dots = A_{d-1} = 0$ and $A_1$ depends only on $x_0$, the Abelian loop phase is $\Phi(\mathcal{C}) = m_t(\mathcal{C})\,a A_1(t) + m_{t+1}(\mathcal{C})\,a A_1(t+1)$ with $m_t(\mathcal{C}) + m_{t+1}(\mathcal{C}) = 0$ by loop closure along axis $1$. Hence $\Phi(\mathcal{C}) = m(\mathcal{C})\,a\big(A_1(t+1) - A_1(t)\big)$ for an integer $m(\mathcal{C}) \in \Z$, so every loop contributes proportionally to the nearest-neighbor squared difference
 \begin{equation}
-  \Phi(\mathcal{C}) = m_t(\mathcal{C})\,a A_1(t) + m_{t+1}(\mathcal{C})\,a A_1(t+1),
-\end{equation}
-where closure of $\mathcal{C}$ along axis $1$ forces $m_t(\mathcal{C}) + m_{t+1}(\mathcal{C}) = 0$, hence $\Phi(\mathcal{C}) = m(\mathcal{C})\,a\big(A_1(t+1) - A_1(t)\big)$ for an integer $m(\mathcal{C}) \in \Z$. Therefore the quadratic contribution of every single temporal-span-$\le 1$ loop is proportional to the exact nearest-neighbor difference squared:
-\begin{equation}
-  \big(A_1(t+1) - A_1(t)\big)^2 \propto \hat{\omega}^2 = 4\sin^2\!\left(\frac{a\omega}{2}\right) = a^2\omega^2 \left(1 - \frac{a^2\omega^2}{12} + O(a^4)\right).
+  \big(A_1(t+1) - A_1(t)\big)^2 \propto \hat{\omega}^2 = 4\sin^2\!\left(\frac{a\omega}{2}\right) = a^2\omega^2 - \frac{1}{12}a^4\omega^4 + O(a^6).
   \label{eq:wave_latt}
 \end{equation}
-Matching the $O(a^2\omega^2)$ ratio $-1/12$ of \eqref{eq:wave_latt} against $2(a_1 + 2a_2 + a_3)/w_{\mathrm{norm}}$ in \eqref{eq:wave_cont} yields $a_1 + 2a_2 + a_3 = -\frac{1}{24}w_{\mathrm{norm}}$ identically.
+Therefore the ratio of the $O(a^4\omega^4)$ and $O(a^2\omega^2)$ terms in \eqref{eq:wave_latt} holds identically for every single loop (including when $w_{\mathrm{norm}} = 0$ upon summing signed weights): equating the $O(a^2\omega^2)$ coefficient of \eqref{eq:wave_cont} directly to $-\frac{1}{12}w_{\mathrm{norm}}$ yields $2(a_1 + 2a_2 + a_3) = -\frac{1}{12}w_{\mathrm{norm}}$, i.e.\ \eqref{eq:conservation_law}, without dividing by $w_{\mathrm{norm}}$.
 
-\emph{Part 2.} Immediate from \eqref{eq:conservation_law}: $w_{\mathrm{norm}} = 1$ forbids $a_1 = a_2 = a_3 = 0$, and $a_1 = a_2 = 0$ locks $a_3 = -\frac{1}{24}$.
+\emph{Part 2.} Immediate from \eqref{eq:conservation_law}.
 
-\emph{Part 3.} Because every loop has temporal span at most $1$, the quadratic kernel in position space couples $A_\mu(x_0, \vec{x})$ only to $A_\nu(x_0, \vec{y})$ and $A_\nu(x_0 \pm 1, \vec{y})$. Time-reversal symmetry implies $M(k_0,\vec{p})$ is even in $k_0$ and contains only constant and $\cos k_0$ harmonics, so it is affine in $\hat{k}_0^2 = 2 - 2\cos k_0$. Gauge invariance $M(k)\hat{k} = 0$ then forces $M_{00}$ to be independent of $k_0$ and $M_{0j}$ to be linear in $\hat{k}_0$, yielding \eqref{eq:M_block}. Thus the generalized eigenvalue equation $B_{\mathrm{sp}}\epsilon = -\hat{k}_0^2 K_{\mathrm{eff}}\epsilon$ is strictly linear in $\cosh E = 1 - \hat{k}_0^2/2$, giving a single physical pole per transverse polarization and zero ghost poles.
+\emph{Part 3.} Temporal span $\le 1$ restricts temporal couplings in position space to $|\Delta x_0| \le 1$, so by time-reversal symmetry $M(k_0,\vec{p})$ is a linear combination of $1$ and $\cos k_0 = 1 - \hat{k}_0^2/2$. Gauge invariance $M(k)\hat{k} = 0$ forces $M_{00}$ to be $k_0$-independent and $M_{0j}$ to be linear in $\hat{k}_0$, yielding \eqref{eq:M_block}. Thus $M_{\mathrm{eff}}(k_0,\vec{p}) = B_{\mathrm{sp}}(\vec{p}) + \hat{k}_0^2 K_{\mathrm{eff}}(\vec{p})$ is affine in $\hat{k}_0^2$, so on the 2D transverse subspace $\hat{\vec{p}}^\perp$ the characteristic equation $\det(B_T + z K_T) = 0$ ($z = \hat{k}_0^2$) has degree at most $2$ in $z$. When $B_T(\vec{p}) \succ 0$, setting $y = B_T^{1/2}\epsilon$ transforms $B_T\epsilon + z K_T\epsilon = 0$ into $(I + z B_T^{-1/2} K_T B_T^{-1/2})y = 0$; since $B_T^{-1/2} K_T B_T^{-1/2}$ is real symmetric, every finite generalized eigenvalue $z = -\mu^{-1}$ (for $\mu \in \mathrm{spec}(B_T^{-1/2}K_T B_T^{-1/2}) \setminus \{0\}$) is strictly real, and $z < 0$ ($\cosh E = 1 - z/2 > 1$) holds for both polarizations iff $\mu > 0$ for both, i.e.\ $K_T(\vec{p}) \succ 0$.
 
-\emph{Part 4.} For any unit-hypercube loop $\mathcal{C} \subset \{0,1\}^4$, the abelianized loop sum $\sum_{e \in \mathcal{C}} \pm A_e$ is a gauge-invariant linear combination of the fields on the edges of $\{0,1\}^4$, hence by discrete Poincar\'e duality on the 4-cube it is a linear combination of the $24$ oriented plaquette curls $P_{\mu\nu}(x)$ inside $\{0,1\}^4$. In Fourier space, for each fixed plane $(\mu,\nu)$, there are only four parallel plaquettes inside $\{0,1\}^4$ shifted along the two orthogonal axes $\rho, \sigma \in \{0,1,2,3\} \setminus \{\mu,\nu\}$ by $(0,0), (1,0), (0,1), (1,1)$. Therefore the quadratic form of any $O(4,\Z)$-invariant unit-hypercube action is a symmetric quadratic form in $\{e^{i(s_\rho k_\rho + s_\sigma k_\sigma)} P_{\mu\nu}\}_{s_\rho, s_\sigma \in \{0,1\}}$ plus cross-plane terms $P_{\mu\nu}^* P_{\mu\rho}$. By lattice reflection invariance along every axis, all odd trigonometric terms vanish and all cross-plane terms $P_{\mu\nu}^* P_{\mu\rho}$ cancel upon summing over the $O(4,\Z)$ orbit, leaving a trigonometric polynomial of degree at most $1$ in each of $\cos k_\rho$ and $\cos k_\sigma$, symmetric under $\rho \leftrightarrow \sigma$. Writing $\cos k_\rho = 1 - 2 u_\rho$ yields \eqref{eq:3basis} with three real constants $(\alpha_0, \alpha_1, \alpha_2)$.
+\emph{Part 4.} Let $S$ be any finite $O(4,\Z)$-invariant unit-hypercube action. In midpoint-symmetric link conventions, two link variables $\tilde{A}_\mu(x + \hat{e}_\mu/2)$ and $\tilde{A}_\nu(y + \hat{e}_\nu/2)$ lying inside a common unit hypercube $\{0,1\}^4$ have coordinate separation $\Delta_\lambda = (y_\lambda + \frac{1}{2}\delta_{\lambda\nu}) - (x_\lambda + \frac{1}{2}\delta_{\lambda\mu})$ obeying:
+\begin{itemize}
+\item for $\mu = \nu$: $\Delta_\mu = 0$ and $\Delta_\lambda \in \{-1, 0, +1\}$ for $\lambda \neq \mu$;
+\item for $\mu \neq \nu$: $\Delta_\mu, \Delta_\nu \in \{-\frac{1}{2}, +\frac{1}{2}\}$ and $\Delta_\lambda \in \{-1, 0, +1\}$ for $\lambda \notin \{\mu,\nu\}$.
+\end{itemize}
+Under reflection of a single axis $\lambda$, $\tilde{A}_\lambda \mapsto -\tilde{A}_\lambda$ while $\tilde{A}_\alpha \mapsto +\tilde{A}_\alpha$ ($\alpha \neq \lambda$). Hence $M_{\mu\nu}(k)$ is:
+\begin{itemize}
+\item for $\mu \neq \nu$: odd in $k_\mu$ and $k_\nu$, even in the two remaining momenta $k_\rho, k_\sigma$, with Fourier harmonics restricted to $e^{\pm i k_\mu/2} e^{\pm i k_\nu/2} e^{i m_\rho k_\rho + i m_\sigma k_\sigma}$ ($m_\rho, m_\sigma \in \{-1,0,1\}$), and symmetric under $\rho \leftrightarrow \sigma$. The most general such function is
+\begin{equation}
+  M_{\mu\nu}(k) = -\hat{k}_\mu \hat{k}_\nu\,\big(\alpha_0 + \alpha_1 (u_\rho + u_\sigma) + \alpha_2 u_\rho u_\sigma\big) \qquad (\mu \neq \nu)
+\end{equation}
+with three real constants $(\alpha_0, \alpha_1, \alpha_2)$ independent of $(\mu,\nu)$ by $S_4$ axis-permutation symmetry (since $\sin(k_\mu/2) = \hat{k}_\mu/2$ and $\cos k_\rho = 1 - 2u_\rho$).
+\item for $\mu = \nu$: the Ward identity $\sum_{\nu=0}^3 M_{\mu\nu}(k)\hat{k}_\nu = 0$ uniquely determines the diagonal entry for all $\hat{k}_\mu \neq 0$ (and hence everywhere by continuity of trigonometric polynomials):
+\begin{equation}
+  M_{\mu\mu}(k) = -\frac{1}{\hat{k}_\mu}\sum_{\nu \neq \mu} M_{\mu\nu}(k)\hat{k}_\nu = \sum_{\nu \neq \mu} \big(\alpha_0 + \alpha_1(u_\rho + u_\sigma) + \alpha_2 u_\rho u_\sigma\big)\,\hat{k}_\nu^2.
+\end{equation}
+\end{itemize}
+Assembling $\tilde{A}^\dagger M(k)\tilde{A}$ immediately gives \eqref{eq:3basis}.
 
-Expanding \eqref{eq:3basis} for small $k$ with $\hat{k}_\mu^2 = k_\mu^2 - \frac{1}{12}k_\mu^4 + O(k^6)$ and $u_\rho = \frac{1}{4}k_\rho^2 + O(k^4)$ gives
+To relate $(\alpha_0, \alpha_1)$ to $(w_{\mathrm{norm}}, a_1)$, evaluate \eqref{eq:3basis} on a smooth Abelian plane wave $A_\mu(x) = \epsilon_\mu e^{i k \cdot x}$. The exact link phase along edge $(x, \mu)$ is $\theta_\mu(x) = \int_0^a A_\mu(x + s\hat{e}_\mu)\,ds = a\,\frac{\sin(a k_\mu/2)}{a k_\mu/2}\,\epsilon_\mu e^{i k \cdot (x + a\hat{e}_\mu/2)}$, so the lattice plaquette curl is
+\begin{equation}
+  P_{\mu\nu}^{\mathrm{latt}} = \hat{k}_\mu \theta_\nu - \hat{k}_\nu \theta_\mu
+  = a^2 \left(\frac{\sin(a k_\mu/2)}{a k_\mu/2}\right)\left(\frac{\sin(a k_\nu/2)}{a k_\nu/2}\right)\,(k_\mu \epsilon_\nu - k_\nu \epsilon_\mu),
+\end{equation}
+where here $\hat{k}_\mu = 2\sin(a k_\mu/2)$. Hence $|P_{\mu\nu}^{\mathrm{latt}}|^2 = a^4 \big(1 - \frac{a^2}{12}(k_\mu^2 + k_\nu^2) + O(a^4)\big)\,|k_\mu \epsilon_\nu - k_\nu \epsilon_\mu|^2$. Multiplying by $w_{\mu\nu}(u_\rho, u_\sigma) = \alpha_0 + \frac{\alpha_1}{4} a^2 (k_\rho^2 + k_\sigma^2) + O(a^4)$ and using $k_\rho^2 + k_\sigma^2 = k^2 - (k_\mu^2 + k_\nu^2)$ (where $k^2 |F_{\mu\nu}|^2$ maps to $\mathcal{I}_3$ on Abelian fields) yields $\alpha_0 = w_{\mathrm{norm}}$ and $2 a_1 = -\frac{\alpha_0}{12} - \frac{\alpha_1}{4}$, proving \eqref{eq:a1_3basis}.
+
+Finally, write $w_{\mu\nu}(u_\rho, u_\sigma) = \alpha_0 + \alpha_1(u_\rho + u_\sigma) + \alpha_2 u_\rho u_\sigma$. From \eqref{eq:3basis} and $\hat{k}_0^2 = 4 u_0$, the blocks of \eqref{eq:M_block} are
 \begin{align}
-  2S^{(2)}(k) &= \alpha_0 \sum_{\mu<\nu} |k_\mu A_\nu - k_\nu A_\mu|^2 \nonumber\\
-  &\quad + \sum_{\mu<\nu} \left[ -\frac{\alpha_0}{12}(k_\mu^2 + k_\nu^2) + \frac{\alpha_1}{4}(k_\rho^2 + k_\sigma^2) \right] |k_\mu A_\nu - k_\nu A_\mu|^2 + O(k^6).
-\end{align}
-Setting $k_\mu^2 + k_\nu^2 + k_\rho^2 + k_\sigma^2 = k^2$ (which maps to the EOM operator $\mathcal{I}_3$ on Abelian fields) leaves the non-EOM coefficient of $(k_\mu^2 + k_\nu^2)$ equal to $-\frac{\alpha_0}{12} - \frac{\alpha_1}{4} = 2 a_1$, proving $\alpha_0 = w_{\mathrm{norm}}$ and \eqref{eq:a1_3basis}.
-
-Finally, write $w_{\mu\nu}(u_\rho, u_\sigma) = \alpha_0 + \alpha_1(u_\rho + u_\sigma) + \alpha_2 u_\rho u_\sigma$. From \eqref{eq:3basis} and $\hat{k}_0^2 = 4 u_0$, the blocks of \eqref{eq:M_block} are:
-\begin{align}
-  \sigma_{00}(\vec{p}) &= \sum_{j=1}^3 w_{0j}(u)\, \hat{p}_j^2, \qquad
+  \sigma_{00}(\vec{p}) &= \sum_{j=1}^3 w_{0j}(u)\,\hat{p}_j^2, \qquad
   v_j(\vec{p}) = w_{0j}(u)\,\hat{p}_j, \\
   (A_{\mathrm{sp}})_{ij}(\vec{p}) &= \delta_{ij}\left( w_{0i}(u) + \frac{1}{4}\sum_{\ell \neq i} (\alpha_1 + \alpha_2 u_m)\,\hat{p}_\ell^2 \right) - (1 - \delta_{ij})\frac{1}{4}(\alpha_1 + \alpha_2 u_m)\,\hat{p}_i \hat{p}_j,
   \label{eq:A_sp_exact}
 \end{align}
-where $\{i,\ell,m\} = \{1,2,3\}$ (resp.\ $\{i,j,m\} = \{1,2,3\}$).
-At the zone edge $\vec{p} = (\pi, 0, 0)$ ($u = (1,0,0)$, $\hat{p} = (2,0,0)$): $v_2 = v_3 = 0$, $w_{02} = w_{03} = \alpha_0 + \alpha_1$, and $(A_{\mathrm{sp}})_{22} = (A_{\mathrm{sp}})_{33} = (\alpha_0 + \alpha_1) + \frac{1}{4}(\alpha_1)\cdot 4 = \alpha_0 + 2\alpha_1$, proving \eqref{eq:zone_edge_universal} since $3(\alpha_0 + 2\alpha_1) = \alpha_0 + 2(\alpha_0 + 3\alpha_1) = w_{\mathrm{norm}} - 48 a_1$.
-At the face diagonal $\vec{p} = (\pi, \pi, 0)$ ($u = (1,1,0)$, $\hat{p} = (2,2,0)$): by symmetry $v = (w_{01}\cdot 2, w_{01}\cdot 2, 0)$ is orthogonal to $\epsilon_{--} = \frac{1}{\sqrt{2}}(1,-1,0)$, so the Gauss-law subtraction vanishes on $\epsilon_{--}$. Moreover $w_{01} = w_{02} = \alpha_0 + \alpha_1$, and the $12$-block of $A_{\mathrm{sp}}$ has diagonal $(\alpha_0 + \alpha_1) + \frac{1}{4}(\alpha_1)\cdot 4 = \alpha_0 + 2\alpha_1$ and off-diagonal $-\frac{1}{4}(\alpha_1)\cdot 4 = -\alpha_1$, so
-\begin{equation}
-  \epsilon_{--}^T K_{\mathrm{eff}}(\pi,\pi,0)\,\epsilon_{--} = (\alpha_0 + 2\alpha_1) - (-\alpha_1) = \alpha_0 + 3\alpha_1 = -24 a_1,
-\end{equation}
-proving \eqref{eq:face_diag_universal} independently of $\alpha_2$ and of loop length $2k$.
+with $\{i,\ell,m\} = \{1,2,3\}$ (resp.\ $\{i,j,m\} = \{1,2,3\}$). At $\vec{p} = (\pi, 0, 0)$ ($u = (1,0,0)$, $\hat{p} = (2,0,0)$): $v_2 = v_3 = 0$, $w_{02} = w_{03} = \alpha_0 + \alpha_1$, and $(A_{\mathrm{sp}})_{22} = (A_{\mathrm{sp}})_{33} = (\alpha_0 + \alpha_1) + \alpha_1 = \alpha_0 + 2\alpha_1 = \frac{1}{3}w_{\mathrm{norm}} - 16 a_1$, proving \eqref{eq:zone_edge_universal}. At $\vec{p} = (\pi, \pi, 0)$ ($u = (1,1,0)$, $\hat{p} = (2,2,0)$): $v = (2w_{01}, 2w_{01}, 0) \perp \epsilon_{--} = \frac{1}{\sqrt{2}}(1,-1,0)$, so the Gauss-law subtraction vanishes on $\epsilon_{--}$, while the $12$-block of $A_{\mathrm{sp}}$ has diagonal $\alpha_0 + 2\alpha_1$ and off-diagonal $-\alpha_1$, giving $\epsilon_{--}^T K_{\mathrm{eff}}(\pi,\pi,0)\epsilon_{--} = (\alpha_0 + 2\alpha_1) - (-\alpha_1) = \alpha_0 + 3\alpha_1 = -24 a_1$, proving \eqref{eq:face_diag_universal}.
 \end{proof}
 
-\begin{remark}[Independent Verification Beyond Length $8$]
-Theorem~\ref{thm:universal} applies to arbitrary loop length $2k$. As a stress test, our Layer~2 exact-$\Q$ certifier evaluates $8$ distinct $O(4,\Z)$ unit-hypercube orbits of length $10$ (multiplicities $48$ to $384$ per site); every orbit obeys both $a_1 + 2a_2 + a_3 = -\frac{1}{24}w_{\mathrm{norm}}$ and $K_{\mathrm{eff},--}(\pi,\pi,0) = -24 a_1$ identically.
+\begin{remark}[Necessity of the $B_T \succ 0$ Hypothesis in Theorem~\ref{thm:universal}(3)]
+Without positivity of $B_T$, an affine Hermitian pencil $B_T + z K_T$ with both $B_T$ and $K_T$ indefinite can still admit complex-conjugate eigenvalues $z$. For example, the signed continuum-normalized unit-hypercube action $S = -\frac{47}{40}S_0 - \frac{73}{1280}S_7 + \frac{51}{320}S_9$ has $(\alpha_0,\alpha_1,\alpha_2) = (1, -2, \frac{51}{10})$ and yields complex roots $z = (1220 \pm 330\sqrt{2}\,i)/449$ at $\vec{p} = (\frac{\pi}{3}, \frac{2\pi}{3}, \pi)$. Thus $B_T \succ 0$ is genuinely required to rule out complex poles.
 \end{remark}
 
-\section{Theorem 2: Complete 13-Orbit Classification in General \texorpdfstring{$d \ge 4$}{d >= 4} and Exact Dimensional Phase Transitions}
+\section{Theorem 2: Complete 13-Orbit Classification in General \texorpdfstring{$d \ge 4$}{d >= 4} and Length-\texorpdfstring{$\le 8$}{<= 8} Dimensional Thresholds}
 \label{sec:thm2}
 
-We now enumerate every $O(d,\Z)$-orbit of non-backtracking unit-hypercube loops of length at most $8$ in general dimension $d \ge 4$. Since any loop of length $L \le 8$ inside $\{0,1\}^d$ uses at most $L/2 \le 4$ coordinate axes, the complete list of $O(d,\Z)$ orbits stabilizes for all $d \ge 4$. Direct exhaustive enumeration modulo cyclic shifts, reversal, and $O(d,\Z)$ hyperoctahedral symmetries yields \emph{exactly $13$ orbits}: $1$ of length $4$ (the plaquette $\mathcal{O}_0$), $2$ of length $6$ (the bent chair $\mathcal{O}_1$ and twisted 6-link loop $\mathcal{O}_2$), and $10$ of length $8$ ($\mathcal{O}_3, \dots, \mathcal{O}_{12}$), of which $3$ are non-simple ($\mathcal{O}_3$: double-wound plaquette; $\mathcal{O}_4$: 3-axis figure-eight; $\mathcal{O}_5$: 4-axis figure-eight), $1$ is a simple 3-axis loop ($\mathcal{O}_6$), and $6$ are simple 4-axis loops ($\mathcal{O}_7, \dots, \mathcal{O}_{12}$).
+Any unit-hypercube loop of length $L \le 8$ uses at most $L/2 \le 4$ coordinate axes, so the $O(d,\Z)$ orbit list stabilizes for all $d \ge 4$. Exhaustive enumeration modulo cyclic shifts, reversal, and $O(d,\Z)$ symmetries yields exactly $13$ non-backtracking orbits (totaling $892$ loops per site in 4D): $1$ of length $4$ ($\mathcal{O}_0$), $2$ of length $6$ ($\mathcal{O}_1, \mathcal{O}_2$), and $10$ of length $8$ ($\mathcal{O}_3, \dots, \mathcal{O}_{12}$, of which $3$ are non-simple and $7$ are simple).
 
-To extract the exact closed-form polynomials $(w_{\mathrm{norm}}(d), a_1(d), a_2(d), a_3(d))$ for every orbit in arbitrary $d \ge 4$, decompose the orbit according to the number $r \in \{0, 1, 2\}$ of active loop axes lying outside the 4D test subspace $\{0,1,2,3\}$. Each $r$-sector carries the exact binomial multiplicity $\binom{d-4}{r}$, and evaluating each sector on $5$ independent constant non-commuting $\SU(2)$ gauge backgrounds (solving on $3$ linearly independent backgrounds and cross-checking overdetermined consistency on the remaining $2$, with all five obeying the exact Bianchi identity $\mathcal{I}_2 = 2\mathcal{I}_3 - 4\mathcal{C}_3$) yields exact rational polynomials in $d$. Using the elementary binomial identity $2d + \binom{d-4}{2} - 7 \equiv \binom{d-2}{2}$, all $13$ polynomials simplify cleanly as listed in Table~\ref{tab:orbits13}.
+Decomposing each orbit by the number $r \in \{0,1,2\}$ of active loop axes outside $\{0,1,2,3\}$ (each carrying multiplicity $\binom{d-4}{r}$) and evaluating exact quaternion $\SU(2)$ expansions through $O(t^6)$ on $5$ independent constant non-commuting backgrounds (solving on $3$ and verifying overdetermined consistency on the remaining $2$, all obeying \eqref{eq:bianchi}) yields the exact general-$d$ rational polynomials in Table~\ref{tab:orbits13}, simplified via $2d + \binom{d-4}{2} - 7 \equiv \binom{d-2}{2}$.
 
 \begin{table}[t]
 \centering
-\caption{Complete classification of all $13$ $O(d,\Z)$ non-backtracking unit-hypercube orbits of length $\le 8$ in general dimension $d \ge 4$. Here $B_2 := \binom{d-2}{2} = \frac{(d-2)(d-3)}{2}$, $N_4$ is the 4D multiplicity (loops/site), ``Simp.'' denotes whether the loop visits distinct vertices, and $n_{\pi\pi}$ is the number of loops per site in 4D that are non-trivial ($W = -I$) on the non-flat $\Z_2$ two-plane $(0,1)+(2,3)$ $\pi$-flux background. Every orbit satisfies $a_1(d) + 2a_2(d) + a_3(d) = -\frac{1}{24}w_{\mathrm{norm}}(d)$ identically for all $d \ge 4$.}
+\caption{Complete classification of all $13$ $O(d,\Z)$ non-backtracking unit-hypercube orbits of length $\le 8$ for $d \ge 4$. Here $B_2 := \binom{d-2}{2} = \frac{(d-2)(d-3)}{2}$, $N_4$ is the 4D multiplicity (summing to $892$ loops/site), ``Simp.'' denotes distinct vertices, and $n_{\pi\pi}^{(4)}$ is the number of loops per site in $d = 4$ with $W = -I$ on the 4D two-plane $(0,1)+(2,3)$ $\pi$-flux background. Every row obeys $a_1(d) + 2a_2(d) + a_3(d) = -\frac{1}{24}w_{\mathrm{norm}}(d)$ identically for all $d \ge 4$.}
 \label{tab:orbits13}
 \renewcommand{\arraystretch}{1.18}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{@{}ccccclllllc@{}}
 \toprule
-$i$ & $L$ & Ax. & Simp. & $N_4$ & $w_{\mathrm{norm}}(d)$ & $a_1(d)$ & $a_2(d)$ & $a_3(d)$ & $2a_1(d)+3a_2(d)$ & $n_{\pi\pi}$ \\
+$i$ & $L$ & Ax. & Simp. & $N_4$ & $w_{\mathrm{norm}}(d)$ & $a_1(d)$ & $a_2(d)$ & $a_3(d)$ & $2a_1(d)+3a_2(d)$ & $n_{\pi\pi}^{(4)}$ \\
 \midrule
 $0$ & $4$ & $2$ & Y & $6$ & $1$ & $-\frac{1}{24}$ & $0$ & $0$ & $-\frac{1}{12}$ & $2$ \\
 $1$ & $6$ & $3$ & Y & $48$ & $8(d-2)$ & $-\frac{2d-7}{6}$ & $0$ & $-\frac{1}{2}$ & $-\frac{2d-7}{3}$ & $32$ \\
@@ -277,75 +297,79 @@ $12$ & $8$ & $4$ & Y & $24$ & $24 B_2$ & $\frac{1}{2}(8-d)(d-3)$ & $-(d-3)$ & $-
 \end{tabular}
 \end{table}
 
-Representative canonical 4D step words (axis $a \in \{0,1,2,3\}$ with sign $\pm$ written $\pm a$) for the key length-$8$ simple orbits are:
+Canonical 4D representatives of the four principal simple 8-link orbits are:
 \begin{align}
-  \mathcal{O}_7 &: (+0,+1,-0,+2,-1,+3,-2,-3), \quad (192\text{ loops/site}), \nonumber\\
-  \mathcal{O}_9 &: (+0,+1,-0,+2,+3,-1,-3,-2), \quad (96\text{ loops/site}), \nonumber\\
-  \mathcal{O}_{11} &: (+0,+1,+2,-0,+3,-2,-1,-3), \quad (48\text{ loops/site}), \nonumber\\
-  \mathcal{O}_{12} &: (+0,+1,+2,+3,-0,-1,-2,-3), \quad (24\text{ loops/site}).
+  \mathcal{O}_7 &: (+0,+1,-0,+2,-1,+3,-2,-3), & \mathcal{O}_9 &: (+0,+1,-0,+2,+3,-1,-3,-2), \nonumber\\
+  \mathcal{O}_{11} &: (+0,+1,+2,-0,+3,-2,-1,-3), & \mathcal{O}_{12} &: (+0,+1,+2,+3,-0,-1,-2,-3).
 \end{align}
 
-Let $\mathcal{P}_+^{(8)}(d) = \{ c \in \R_{\ge 0}^{13} : \sum_i c_i w_{\mathrm{norm},i}(d) = 1,\ \sum_i c_i a_{1,i}(d) = 0,\ \sum_i c_i a_{2,i}(d) = 0 \}$ be the polytope of all-positive non-Abelian on-shell $O(a^2)$-improved unit-hypercube actions of length $\le 8$ in dimension $d$, and let $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d)$ be the corresponding Abelian polytope (dropping the $a_2 = 0$ constraint).
+Let $\mathcal{P}_+^{(8)}(d) = \{ c \in \R_{\ge 0}^{13} : \sum_i c_i w_{\mathrm{norm},i}(d) = 1,\ \sum_i c_i a_{1,i}(d) = 0,\ \sum_i c_i a_{2,i}(d) = 0 \}$ be the polytope of non-negative-weight (positive on occupied orbits) non-Abelian on-shell $O(a^2)$-improved unit-hypercube actions of length $\le 8$ in dimension $d$, and let $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d)$ be the corresponding Abelian polytope (omitting $a_2 = 0$).
 
-\begin{theorem}[Shattering the 6-Link Barrier in 4D and Exact Dimensional Phase Transitions $d_c^{\mathrm{NA}}(8) = 6$, $d_c^{\mathrm{Ab}}(8) = 9$]
+\begin{theorem}[4D Non-Negative Existence, Sharp Plaquette Ceiling $\max c_0 = \frac{1}{3}$, and Exact Length-$\le 8$ Dimensional Thresholds]
 \label{thm:farkas}
 For the 13-orbit unit-hypercube basis of length $\le 8$ in Table~\ref{tab:orbits13}:
 \begin{enumerate}
-\item \emph{(4D Existence, Sharp Plaquette Ceiling $\max c_0 = \frac{1}{3}$, and Complete Minimal Actions)} In $d = 4$, $\mathcal{P}_+^{(8)}(4)$ is non-empty and satisfies the exact sharp upper bound
+\item \emph{(4D Existence, Sharp Plaquette Ceiling, and Minimal Actions)} In $d = 4$, $\mathcal{P}_+^{(8)}(4)$ is non-empty and satisfies the sharp upper bound
 \begin{equation}
   \max_{c \in \mathcal{P}_+^{(8)}(4)} c_0 = \frac{1}{3},
   \label{eq:max_c0}
 \end{equation}
-certified by the unique linear-programming dual vector $(\lambda_w, \lambda_1, \lambda_2) = (\frac{1}{3}, -16, -24)$, whose reduced-cost slacks $\frac{1}{3}w_{\mathrm{norm},i}(4) - 16 a_{1,i}(4) - 24 a_{2,i}(4) - \delta_{i0}$ are non-negative integers for all $13$ orbits:
+certified by the unique linear-programming dual $(\lambda_w, \lambda_1, \lambda_2) = (\frac{1}{3}, -16, -24)$, whose reduced-cost slacks $s_i = \frac{1}{3}w_{\mathrm{norm},i}(4) - 16 a_{1,i}(4) - 24 a_{2,i}(4) - \delta_{i0}$ are the exact non-negative integers
 \begin{equation}
-  \text{slacks} = \big(\tfrac{0}{3},\ \tfrac{8}{3},\ \tfrac{4}{3},\ \tfrac{4}{3},\ \tfrac{24}{3},\ \tfrac{32}{3},\ \tfrac{0}{3},\ \tfrac{32}{3},\ \tfrac{16}{3},\ \tfrac{0}{3},\ \tfrac{0}{3},\ \tfrac{0}{3},\ \tfrac{0}{3}\big).
+  s = (0, 8, 4, 4, 24, 32, 0, 32, 16, 0, 0, 0, 0).
+  \label{eq:farkas_slacks}
 \end{equation}
-There is exactly $1$ single-orbit action in $\mathcal{P}_+^{(8)}(4)$, namely $S_{\mathrm{HC7}} = \frac{1}{96} S_7$, and exactly $10$ two-orbit all-positive actions, formed by pairing any of $\{0, 1, 3, 4, 5\}$ with either $\{9\}$ or $\{11\}$. The maximal plaquette weight $c_0 = \frac{1}{3}$ is uniquely attained among two-orbit actions by the two simple-loop actions
+There is exactly $1$ single-orbit action in $\mathcal{P}_+^{(8)}(4)$, namely $S_{\mathrm{HC7}} = \frac{1}{96} S_7$, and exactly $10$ two-orbit non-negative actions, obtained by pairing any of $\{0, 1, 3, 4, 5\}$ with either $\{9\}$ or $\{11\}$. The maximal plaquette weight $c_0 = \frac{1}{3}$ is uniquely attained among two-orbit actions by the two simple-loop actions
 \begin{equation}
   S_{\mathrm{HC9}} = \frac{1}{3} S_0 + \frac{1}{72} S_9 \quad (96\text{ 8-loops/site}), \qquad
   S_{\mathrm{HC11}} = \frac{1}{3} S_0 + \frac{1}{48} S_{11} \quad (48\text{ 8-loops/site}).
   \label{eq:SHC9_SHC11}
 \end{equation}
-\item \emph{(Critical $d = 5$ Zero-Plaquette Boundary and Non-Flat Zero Modes)} In $d = 5$, $\mathcal{P}_+^{(8)}(5)$ is non-empty, but the Farkas linear functional $2a_1(5) + 3a_2(5) \le 0$ forces
+Furthermore, in $d = 4$ and for any gauge group with $-I \in G$ (namely $\Uone$ and $\SU(2m)$), pure $S_{11}$ and $S_{12}$ admit exact non-flat $\Z_2$ two-plane $\pi$-flux zero modes ($U_1(x) = (-1)^{x_0} I$, $U_3(x) = (-1)^{x_2} I$, $U_0 = U_2 = I$, where $S_0 > 0$ yet $S_{11} = S_{12} = 0$), demonstrating the physical importance of $c_0 > 0$ in 4D.
+\item \emph{(Critical $d = 5$ Zero-Plaquette Boundary)} In $d = 5$, $\mathcal{P}_+^{(8)}(5)$ is non-empty (containing e.g.\ $\frac{1}{144}S_9$ and $\frac{1}{96}S_{11}$), but the Farkas functional $2a_1(5) + 3a_2(5) \le 0$ forces
 \begin{equation}
   c_0 = c_1 = c_2 = c_3 = c_4 = c_5 = c_7 = c_8 = 0,
 \end{equation}
-so $\max_{\mathcal{P}_+^{(8)}(5)} c_0 = 0$ and every $d = 5$ solution is supported strictly on $\{6, 9, 10, 11, 12\}$ (for instance $S = \frac{1}{144}S_9$ or $S = \frac{1}{96}S_{11}$). In particular, pure $S_{11}$ (and $S_{12}$) admits exact non-flat $\Z_2$ two-plane $\pi$-flux zero modes ($U_1(x) = (-1)^{x_0} I$, $U_3(x) = (-1)^{x_2} I$, $U_0 = U_2 = I$, for which $S_0 > 0$ yet $S_{11} = S_{12} = 0$).
-\item \emph{(Exact Non-Abelian Dimensional Phase Transition $d_c^{\mathrm{NA}}(8) = 6$)} For every integer $d \ge 6$ and every orbit $i \in \{0, \dots, 12\}$, the two-integer Farkas dual obeys the strict inequality
+so $\max_{\mathcal{P}_+^{(8)}(5)} c_0 = 0$ and every $d = 5$ solution is supported strictly on $\{6, 9, 10, 11, 12\}$.
+\item \emph{(Exact Non-Abelian Length-$\le 8$ Phase Transition $d_c^{\mathrm{NA}}(8) = 6$)} For every integer $d \ge 6$ and every orbit $i \in \{0, \dots, 12\}$, the two-integer Farkas dual obeys
 \begin{equation}
   2 a_{1,i}(d) + 3 a_{2,i}(d) < 0.
   \label{eq:farkas_na_d6}
 \end{equation}
 Hence $\mathcal{P}_+^{(8)}(d) = \varnothing$ unconditionally for all $d \ge 6$.
-\item \emph{(Exact Abelian $\Uone$ Contrast and Phase Transition $d_c^{\mathrm{Ab}}(8) = 9$)} In pure $\Uone$ gauge theory, $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d)$ is non-empty for all $4 \le d \le 8$, with sharp maximal plaquette weight
+\item \emph{(Exact Abelian $\Uone$ Length-$\le 8$ Contrast and Phase Transition $d_c^{\mathrm{Ab}}(8) = 9$)} In pure $\Uone$ gauge theory, $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d)$ is non-empty for all $4 \le d \le 8$, with sharp maximal plaquette weight
 \begin{equation}
   \max_{c \in \mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d)} c_0 = \frac{8 - d}{6} \qquad (d \in \{4, 5, 6, 7, 8\}),
 \end{equation}
-attained explicitly by $c_0 = \frac{8-d}{6}$, $c_{12} = \frac{1}{72(d-3)}$ (with $c_0 = 0$, $c_{12} = \frac{1}{360}$ at the critical boundary $d = 8$). For every integer $d \ge 9$ and every orbit $i \in \{0,\dots,12\}$, $a_{1,i}(d) < 0$ strictly, so $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d) = \varnothing$ for all $d \ge 9$.
+attained explicitly by $c_0 = \frac{8-d}{6}$, $c_{12} = \frac{1}{72(d-3)}$ (with $c_0 = 0$, $c_{12} = \frac{1}{360}$ at $d = 8$). For every integer $d \ge 9$ and every orbit $i \in \{0,\dots,12\}$, $a_{1,i}(d) < 0$ strictly, so $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d) = \varnothing$ for all $d \ge 9$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-\emph{Part 1.} Multiply the three 4D equality constraints by $\frac{1}{3}$, $-16$, and $-24$, respectively, and add them:
+\emph{Part 1.} Multiply the three 4D equality constraints by $\frac{1}{3}$, $-16$, and $-24$ and add them:
 \begin{equation}
   \frac{1}{3} = \sum_{i=0}^{12} c_i \left(\frac{1}{3}w_{\mathrm{norm},i}(4) - 16 a_{1,i}(4) - 24 a_{2,i}(4)\right) = c_0 + \sum_{i=0}^{12} s_i c_i,
 \end{equation}
-where $s_i \ge 0$ are the exact non-negative slacks listed above (with $3s = (0, 8, 4, 4, 24, 32, 0,\allowbreak 32, 16, 0, 0, 0, 0)$). Since $c_i \ge 0$, $c_0 \le \frac{1}{3}$ immediately, with equality iff $c_i = 0$ for all $i \notin \{0, 6, 9, 10, 11, 12\}$. Checking $a_{2,i}(4) = 0$ isolates $\{0, 1, 3, 4, 5, 7, 9, 11\}$, where $a_{1,7}(4) = 0$ gives the unique single-orbit solution $c_7 = 1/96$, $a_{1,i}(4) < 0$ for $i \in \{0, 1, 3, 4, 5\}$, and $a_{1,j}(4) > 0$ for $j \in \{9, 11\}$, yielding precisely $5 \times 2 = 10$ two-orbit solutions, with $S_{\mathrm{HC9}}$ and $S_{\mathrm{HC11}}$ uniquely saturating $c_0 = 1/3$.
+where $s = (0, 8, 4, 4, 24, 32, 0, 32, 16, 0, 0, 0, 0) \ge 0$ (checked directly from Table~\ref{tab:orbits13}, e.g.\ for $i = 1$: $\frac{16}{3} - 16(-\frac{1}{6}) = 8$). Since $c_i \ge 0$, $c_0 \le \frac{1}{3}$ follows immediately. Uniqueness of the optimal dual $(\lambda_w, \lambda_1, \lambda_2)$ holds because the tight orbits $\{0, 9, 10\}$ have invertible $3 \times 3$ constraint matrix $\begin{psmallmatrix} 1 & -1/24 & 0 \\ 48 & 1 & 0 \\ 80 & 14/3 & -2 \end{psmallmatrix}$ (determinant $-6 \neq 0$), uniquely fixing $\lambda_w = \frac{1}{3}, \lambda_1 = -16, \lambda_2 = -24$.
 
-\emph{Parts 2 and 3.} From Table~\ref{tab:orbits13}, every orbit with $i \in \{0,1,2,3,4,5,7,8\}$ has $2a_{1,i}(5) + 3a_{2,i}(5) < 0$ strictly, while $i \in \{6,9,10,11,12\}$ have $2a_{1,i}(5) + 3a_{2,i}(5) = 0$. Hence $\sum_i c_i (2a_{1,i}(5) + 3a_{2,i}(5)) = 0$ with $c_i \ge 0$ forces $c_i = 0$ for $i \notin \{6,9,10,11,12\}$. For every $d \ge 6$, all $13$ rational expressions in the penultimate column of Table~\ref{tab:orbits13} are manifestly negative (every factor $(5-d) \le -1$, $(d-3) \ge 3$, $(d-4) \ge 2$, $(8d-37) \ge 11$), establishing \eqref{eq:farkas_na_d6} and $\mathcal{P}_+^{(8)}(d) = \varnothing$. On the $\Z_2$ two-plane $\pi$-flux configuration, every loop in $\mathcal{O}_{11}$ (and $\mathcal{O}_{12}$) encloses an even total area modulo $2$ in the $(0,1)$ and $(2,3)$ planes combined, so $W(\mathcal{C}) = +I$ identically for all $48$ (resp.\ $24$) loops per site, whereas $S_0$ sees $2$ non-trivial plaquettes per site.
+For two-orbit solutions in $\mathcal{P}_+^{(8)}(4)$, either both orbits have $a_{2,i}(4) = 0$ or they have opposite-sign $a_2(4)$. Among the eight $a_2(4) = 0$ orbits $\{0, 1, 3, 4, 5, 7, 9, 11\}$, $a_{1,7}(4) = 0$ gives the unique single-orbit solution $c_7 = \frac{1}{96}$, while $a_{1,i}(4) < 0$ for $i \in \{0, 1, 3, 4, 5\}$ and $a_{1,j}(4) > 0$ for $j \in \{9, 11\}$, giving $5 \times 2 = 10$ valid two-orbit solutions (with $S_{\mathrm{HC9}}, S_{\mathrm{HC11}}$ uniquely saturating $c_0 = \frac{1}{3}$). For opposite-sign $a_2(4)$ pairs, the unique orbit with $a_2(4) > 0$ is $\mathcal{O}_6$ ($a_1 = -\frac{2}{3}, a_2 = +\frac{1}{2}$), which must pair with $j \in \{2, 8, 10, 12\}$ ($a_2 < 0$): imposing $c_6 a_{2,6} + c_j a_{2,j} = 0$ gives $c_2 = 3c_6$ ($a_1 = -\frac{1}{6}c_6 < 0$), $c_6 = 4c_8$ ($a_1 = +2c_8 > 0$), $c_6 = 4c_{10}$ ($a_1 = +2c_{10} > 0$), or $c_6 = 2c_{12}$ ($a_1 = +\frac{2}{3}c_{12} > 0$); none cancels $a_1$, excluding all opposite-sign pairs completely.
 
-\emph{Part 4.} For $4 \le d \le 8$, direct substitution into Table~\ref{tab:orbits13} gives $w_{\mathrm{norm},0} = 1$, $a_{1,0} = -\frac{1}{24}$, $w_{\mathrm{norm},12}(d) = 12(d-2)(d-3)$, and $a_{1,12}(d) = \frac{1}{2}(8-d)(d-3) \ge 0$. Thus $c_0 = \frac{8-d}{6} \ge 0$ and $c_{12} = \frac{1}{72(d-3)} > 0$ satisfy $c_0 + c_{12} w_{\mathrm{norm},12}(d) = \frac{8-d}{6} + \frac{d-2}{6} = 1$ and $-\frac{c_0}{24} + c_{12} a_{1,12}(d) = 0$, while $\max c_0 = \frac{8-d}{6}$ follows because Orbit~12 maximizes the ratio $a_{1,i}(d)/w_{\mathrm{norm},i}(d) = \frac{8-d}{24(d-2)}$ across all $13$ orbits for $4 \le d \le 8$. For $d \ge 9$, inspecting the $a_1(d)$ column of Table~\ref{tab:orbits13} shows $a_{1,i}(d) < 0$ strictly for all $13$ orbits (in particular $a_{1,12}(d) = \frac{1}{2}(8-d)(d-3) \le -3 < 0$), proving $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d) = \varnothing$.
+On the 4D $\Z_2$ two-plane $(0,1)+(2,3)$ $\pi$-flux configuration ($-I \in G$), every loop in $\mathcal{O}_{11}$ or $\mathcal{O}_{12}$ encloses an even combined area modulo $2$ in the $(0,1)$ and $(2,3)$ planes, so $W(\mathcal{C}) = +I$ identically for all $48$ (resp.\ $24$) loops per site, whereas $S_0$ has $2$ plaquettes with $W = -I$ per site. (Note that in $d = 5$, extra embeddings using axis $4$ detect a single flux plane, with $128/240$ loops of $\mathcal{O}_{11}$ and $96/120$ loops of $\mathcal{O}_{12}$ yielding $W = -I$, so this zero mode is strictly a 4D phenomenon.)
+
+\emph{Parts 2 and 3.} From Table~\ref{tab:orbits13}, every orbit $i \in \{0, 1, 2, 3, 4, 5, 7, 8\}$ has $2a_{1,i}(5) + 3a_{2,i}(5) < 0$, while $i \in \{6, 9, 10, 11, 12\}$ have $2a_{1,i}(5) + 3a_{2,i}(5) = 0$, forcing $c_i = 0$ for $i \notin \{6, 9, 10, 11, 12\}$. For every integer $d \ge 6$, all $13$ rational formulas in the penultimate column of Table~\ref{tab:orbits13} are strictly negative (since $5 - d \le -1$, $d - 3 \ge 3$, $d - 4 \ge 2$, and $8d - 37 \ge 11$), establishing \eqref{eq:farkas_na_d6} and $\mathcal{P}_+^{(8)}(d) = \varnothing$.
+
+\emph{Part 4.} For $4 \le d \le 8$, Table~\ref{tab:orbits13} gives $w_{\mathrm{norm},0} = 1$, $a_{1,0} = -\frac{1}{24}$, $w_{\mathrm{norm},12}(d) = 12(d-2)(d-3)$, and $a_{1,12}(d) = \frac{1}{2}(8-d)(d-3) \ge 0$. Thus $c_0 = \frac{8-d}{6} \ge 0$ and $c_{12} = \frac{1}{72(d-3)} > 0$ lie in $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d)$, and $c_0 \le \frac{8-d}{6}$ holds because $\mathcal{O}_{12}$ maximizes $a_{1,i}(d)/w_{\mathrm{norm},i}(d) = \frac{8-d}{24(d-2)}$ across all $13$ orbits for $4 \le d \le 8$. For $d \ge 9$, $a_{1,i}(d) < 0$ strictly for all $13$ orbits (with $a_{1,12}(d) \le -3 < 0$), proving $\mathcal{P}_{+,\mathrm{Ab}}^{(8)}(d) = \varnothing$.
 \end{proof}
 
-\section{Theorem 3: Universal \texorpdfstring{$\alpha_2$}{alpha2}-Classification and Exact Degree-(2,2,2) Bernstein Proof of Marginal Gaussian Link-RP}
+\section{Theorem 3: Universal \texorpdfstring{$\alpha_2$}{alpha2}-Classification and Degree-(2,2,2) Bernstein Proof of Marginal Gaussian Link-RP}
 \label{sec:thm3}
 
-By Theorem~\ref{thm:universal}(4), every normalized ($w_{\mathrm{norm}} = 1$) dispersion-improved ($a_1 = 0$) 4D unit-hypercube action of \emph{any} loop length fixes $\alpha_0 = 1$ and $\alpha_1 = -\frac{1}{3}$ in \eqref{eq:3basis}, so its entire free gluon action is governed by a \emph{single} real parameter $\alpha_2 \in \R$:
+By Theorem~\ref{thm:universal}(4), every normalized ($w_{\mathrm{norm}} = 1$) dispersion-improved ($a_1 = 0$) 4D unit-hypercube action of any finite loop length fixes $\alpha_0 = 1$ and $\alpha_1 = -\frac{1}{3}$ in \eqref{eq:3basis}, so its entire free gluon action depends on a single parameter $\alpha_2 \in \R$:
 \begin{equation}
   w_{\mu\nu}(u_\rho, u_\sigma; \alpha_2) = 1 - \frac{1}{3}(u_\rho + u_\sigma) + \alpha_2\,u_\rho u_\sigma.
   \label{eq:w_alpha2}
 \end{equation}
-For our length-$\le 8$ orbits in 4D, exact computation gives $(\alpha_0, \alpha_1, \alpha_2) = (1,0,0)$ for $\mathcal{O}_0$, $(96,-32,0)$ for $\mathcal{O}_7$, $(48,-24,32)$ for $\mathcal{O}_9$, and $(32,-16,0)$ for $\mathcal{O}_{11}$. Hence:
+Exact 4D orbit evaluation gives $(\alpha_0, \alpha_1, \alpha_2) = (1,0,0)$ for $\mathcal{O}_0$, $(96,-32,0)$ for $\mathcal{O}_7$, $(48,-24,32)$ for $\mathcal{O}_9$, and $(32,-16,0)$ for $\mathcal{O}_{11}$. Consequently:
 \begin{align}
   S_{\mathrm{HC9}} &: \alpha_2 = \frac{4}{9}, \qquad
   S_{\mathrm{HC11}} \equiv_{\mathrm{free}} S_{\mathrm{HC7}} : \alpha_2 = 0, \nonumber\\
@@ -357,36 +381,40 @@ For our length-$\le 8$ orbits in 4D, exact computation gives $(\alpha_0, \alpha_
 \label{thm:bernstein}
 For the universal 1-parameter family \eqref{eq:w_alpha2} of all 4D unit-hypercube $O(a^2)$-improved free gluon actions:
 \begin{enumerate}
-\item \emph{(4D Hessian Positivity / No-Doubler Threshold)} $M(k;\alpha_2) \succeq 0$ for all $k \in [-\pi,\pi]^4$ if and only if $\alpha_2 \ge -\frac{1}{3}$, and $M(k;\alpha_2)$ is strictly positive on $\hat{k}^\perp$ for all $k \neq 0$ if and only if $\alpha_2 > -\frac{1}{3}$.
+\item \emph{(4D Hessian Positivity Threshold)} $M(k;\alpha_2) \succeq 0$ for all $k \in [-\pi,\pi]^4$ if and only if $\alpha_2 \ge -\frac{1}{3}$, and $M(k;\alpha_2) \succ 0$ on $\hat{k}^\perp$ for all $k \neq 0$ if and only if $\alpha_2 > -\frac{1}{3}$.
 \item \emph{(Uniform Gauss-Law Denominator Positivity)} For all $\alpha_2 \ge 0$ and all $\vec{p} \in [-\pi,\pi]^3$,
 \begin{equation}
   \sigma_{00}(\vec{p}; \alpha_2) \ge \frac{1}{3}|\hat{\vec{p}}|^2,
   \qquad\text{and for all } \alpha_2 \ge \frac{1}{3}, \quad \sigma_{00}(\vec{p}; \alpha_2) \ge \frac{2}{3}|\hat{\vec{p}}|^2.
   \label{eq:s00_bound}
 \end{equation}
-\item \emph{(Sharp Marginal Gaussian Link-RP Phase Transition at $\alpha_2 = \frac{1}{6}$)} Global marginal Gaussian link-RP ($K_{\mathrm{eff}}(\vec{p};\alpha_2) \succeq 0$ for all $\vec{p} \in [-\pi,\pi]^3 \setminus \{0\}$) holds \emph{if and only if}
+\item \emph{(Sharp Marginal Gaussian Link-RP Transition at $\alpha_2 = \frac{1}{6}$ and Exact Zero Set)} Global marginal Gaussian link-RP ($K_{\mathrm{eff}}(\vec{p};\alpha_2) \succeq 0$ on $[-\pi,\pi]^3 \setminus \{0\}$) holds if and only if
 \begin{equation}
   \alpha_2 \ge \frac{1}{6}.
   \label{eq:alpha2_threshold}
 \end{equation}
-More precisely, on the 2D transverse subspace $\hat{\vec{p}}^\perp$, let $e_1 = \Tr(K_{\mathrm{eff}})$ and $e_2 = \frac{1}{2}\big((\Tr K_{\mathrm{eff}})^2 - \Tr(K_{\mathrm{eff}}^2)\big)$ be the sum and product of the two transverse eigenvalues of $K_{\mathrm{eff}}(\vec{p};\alpha_2)$. Then $\sigma_{00} e_2(K_{\mathrm{eff}})$ factors identically as
+On $\hat{\vec{p}}^\perp$, letting $e_1 = \Tr(K_{\mathrm{eff}})$ and $e_2 = \frac{1}{2}((\Tr K_{\mathrm{eff}})^2 - \Tr(K_{\mathrm{eff}}^2))$, $\sigma_{00} e_2(K_{\mathrm{eff}})$ factors identically as
 \begin{equation}
   \sigma_{00}(\vec{p};\alpha_2)\,e_2\big(K_{\mathrm{eff}}(\vec{p};\alpha_2)\big) = 4(u_1 + u_2 + u_3)\,Q(u_1, u_2, u_3; \alpha_2),
   \label{eq:Q_factorization}
 \end{equation}
-where $Q(u_1,u_2,u_3;\alpha_2)$ and $\sigma_{00}\Tr(K_{\mathrm{eff}})$ are symmetric polynomials of degree $(2,2,2)$ in $(u_1,u_2,u_3) \in [0,1]^3$ whose exact 27-term degree-$(2,2,2)$ Bernstein coefficients (listed in Table~\ref{tab:bernstein}) are \emph{all non-negative for every $\alpha_2 \ge \frac{1}{6}$}. For every $\alpha_2 > \frac{1}{6}$, all $9$ orbit classes of Bernstein coefficients of $Q$ except $b_{022} \equiv 0$ are strictly positive, so $K_{\mathrm{eff}}(\vec{p};\alpha_2) \succ 0$ on $\hat{\vec{p}}^\perp$ everywhere on $[-\pi,\pi]^3 \setminus \{0\}$ \emph{except} at the three universal face-diagonals $(\pi,\pi,0)$ and permutations (where $K_{\mathrm{eff},--} = 0$ by Theorem~\ref{thm:universal}).
+where $Q(u_1,u_2,u_3;\alpha_2)$ and $\sigma_{00}\Tr(K_{\mathrm{eff}})$ are symmetric polynomials of degree $(2,2,2)$ in $(u_1,u_2,u_3) \in [0,1]^3$ whose $27$ Bernstein coefficients (Table~\ref{tab:bernstein}) are all non-negative for every $\alpha_2 \ge \frac{1}{6}$. Moreover:
+\begin{itemize}
+\item For every strict $\alpha_2 > \frac{1}{6}$, the zero set of $Q$ on $[0,1]^3$ consists \emph{exclusively} of the three face-diagonal vertices $(0,1,1), (1,0,1), (1,1,0)$ (i.e.\ $\vec{p} = (\pi,\pi,0)$ and permutations), so $K_T(\vec{p};\alpha_2) \succ 0$ everywhere else on $[-\pi,\pi]^3 \setminus \{0\}$.
+\item At the critical threshold $\alpha_2 = \frac{1}{6}$, $Q(t,1,1;\frac{1}{6}) \equiv 0$ identically for all $t \in [0,1]$ (and permutations), so degeneracy extends along all three Brillouin-zone edges $(p_1, \pi, \pi)$ and permutations.
+\end{itemize}
 \item \emph{(Dichotomy $S_{\mathrm{HC9}}$ vs $S_{\mathrm{HC11}} \equiv_{\mathrm{free}} S_{\mathrm{HC7}}$ and Convex Interpolation)}
 \begin{itemize}
-\item $S_{\mathrm{HC9}}$ ($\alpha_2 = \frac{4}{9} > \frac{1}{6}$) satisfies global marginal Gaussian link-RP with strictly real, positive, ghost-free, oscillation-free dispersion everywhere away from the three face-diagonals, attaining $E_{\mathrm{HC9}}(\pi,\pi,\pi) = \arccosh(23/5) \approx 2.2072$.
-\item $S_{\mathrm{HC11}}$ and $S_{\mathrm{HC7}}$ share the \emph{identical} free gluon matrix $M(k)$ everywhere ($\alpha_2 = 0 < \frac{1}{6}$) and violate Gaussian link-RP at the Brillouin-zone corner, where $K_{\mathrm{eff},T}(\pi,\pi,\pi) = -\frac{2}{3} I_2 < 0$ and the gluon pole becomes oscillatory ($E = \arccosh(5) + i\pi \approx 2.2924 + i\pi$).
-\item Along the all-positive interpolation $S_{\mathrm{HC}}(\theta)$, global marginal Gaussian link-RP holds if and only if $\theta \ge \theta_* = \frac{3}{8}$. The Pythagorean $O(a^4)$-cancelling point $\theta_{\mathrm{Pyth}} = \frac{2}{5}$ ($\alpha_2 = \frac{8}{45}$) lies strictly inside the real-dispersion window ($\frac{3}{8} < \frac{2}{5}$).
+\item $S_{\mathrm{HC9}}$ ($\alpha_2 = \frac{4}{9} > \frac{1}{6}$) satisfies global marginal Gaussian link-RP with $K_T(\vec{p}) \succ 0$ everywhere away from the three face-diagonals and $E_{\mathrm{HC9}}(\pi,\pi,\pi) = \arccosh(23/5) \approx 2.2072$.
+\item $S_{\mathrm{HC11}}$ and $S_{\mathrm{HC7}}$ share the identical free gluon matrix $M(k)$ ($\alpha_2 = 0 < \frac{1}{6}$) and violate Gaussian link-RP at $(\pi,\pi,\pi)$, where $K_T(\pi,\pi,\pi) = -\frac{2}{3} I_2 < 0$ and $E = \arccosh(5) + i\pi \approx 2.2924 + i\pi$.
+\item Along $S_{\mathrm{HC}}(\theta)$ ($\theta \in [0,1]$), global marginal Gaussian link-RP holds iff $\theta \ge \theta_* = \frac{3}{8}$. The out-of-plane Pythagorean point $\theta_{\mathrm{Pyth}} = \frac{2}{5}$ ($\alpha_2 = \frac{8}{45}$) lies strictly inside $(\frac{3}{8}, 1]$.
 \end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{table}[t]
 \centering
-\caption{Exact symmetric degree-$(2,2,2)$ Bernstein coefficients $b_{ijk}(\alpha_2)$ ($0 \le i \le j \le k \le 2$) in the expansion $P(u_1,u_2,u_3) = \sum_{0 \le r,s,t \le 2} b_{\mathrm{sort}(r,s,t)} B_r^2(u_1) B_s^2(u_2) B_t^2(u_3)$ on $[0,1]^3$, where $B_r^2(u) = \binom{2}{r} u^r (1-u)^{2-r} \ge 0$. Every coefficient is non-negative for all $\alpha_2 \ge \frac{1}{6}$, providing a degree-2 non-negativity certificate with zero subdivision.}
+\caption{Exact symmetric degree-$(2,2,2)$ Bernstein coefficients $b_{ijk}(\alpha_2)$ ($0 \le i \le j \le k \le 2$) in $P(u_1,u_2,u_3) = \sum_{0 \le r,s,t \le 2} b_{\mathrm{sort}(r,s,t)} B_r^2(u_1) B_s^2(u_2) B_t^2(u_3)$ on $[0,1]^3$, where $B_r^2(u) = \binom{2}{r} u^r (1-u)^{2-r} \ge 0$. All $27$ coefficients are non-negative for every $\alpha_2 \ge \frac{1}{6}$.}
 \label{tab:bernstein}
 \renewcommand{\arraystretch}{1.22}
 \footnotesize
@@ -409,148 +437,148 @@ $(2,2,2)$ & $\frac{4(3\alpha_2 + 1)(6\alpha_2 - 1)^2}{27}$ & $0$ & $\frac{700}{7
 \end{table}
 
 \begin{proof}
-\emph{Part 1.} Write the bilinear weight $w(u,v) = 1 - \frac{1}{3}(u+v) + \alpha_2 uv$ on $[0,1]^2$ in degree-$(1,1)$ Bernstein form:
+\emph{Part 1.} In degree-$(1,1)$ Bernstein form on $[0,1]^2$,
 \begin{equation}
-  w(u,v) = (1-u)(1-v) + \frac{2}{3}\big(u(1-v) + v(1-u)\big) + \left(\frac{1}{3} + \alpha_2\right) uv.
+  w(u,v) = (1-u)(1-v) + \frac{2}{3}\big(u(1-v) + v(1-u)\big) + \left(\frac{1}{3} + \alpha_2\right) uv,
 \end{equation}
-Thus $w(u,v) \ge 0$ on $[0,1]^2$ iff $\alpha_2 \ge -\frac{1}{3}$, and strictly positive iff $\alpha_2 > -\frac{1}{3}$. Evaluating $M(k)$ on $k = (0,0,\pi,\pi)$ with $A = (1,0,0,0)$ shows $M_{00}(0,0,\pi,\pi) = 8 w(1,1) = 8(\frac{1}{3} + \alpha_2)$, proving necessity as well.
+so $w(u,v) \ge 0$ on $[0,1]^2$ iff $\alpha_2 \ge -\frac{1}{3}$ (and $> 0$ iff $\alpha_2 > -\frac{1}{3}$), giving sufficiency via \eqref{eq:3basis}. For necessity, evaluate $M(k)$ at $k = (0, \pi, \pi, \pi)$ ($u = (0,1,1,1)$, $\hat{k} = (0,2,2,2)$) on the transverse vector $A = (1,0,0,0) \perp \hat{k}$:
+\begin{equation}
+  M_{00}(0, \pi, \pi, \pi) = \sum_{j=1}^3 w_{0j}(1,1)\,\hat{k}_j^2 = 3 \cdot \left(\frac{1}{3} + \alpha_2\right) \cdot 4 = 12\left(\frac{1}{3} + \alpha_2\right),
+\end{equation}
+which is negative for $\alpha_2 < -\frac{1}{3}$ and vanishes at $\alpha_2 = -\frac{1}{3}$.
 
-\emph{Part 2.} Using $\hat{p}_j^2 = 4 u_j$ and $w_{0j} = 1 - \frac{1}{3}(u_k + u_\ell) + \alpha_2 u_k u_\ell$, we have
-\begin{equation}
-  \sigma_{00}(\vec{p}; \alpha_2) = 4\left[ (u_1 + u_2 + u_3) - \frac{2}{3}(u_1 u_2 + u_1 u_3 + u_2 u_3) + 3\alpha_2 u_1 u_2 u_3 \right].
-\end{equation}
-Identity rearrangement gives
+\emph{Part 2.} Expanding $\sigma_{00} = 4\big[(u_1+u_2+u_3) - \frac{2}{3}(u_1u_2+u_1u_3+u_2u_3) + 3\alpha_2 u_1 u_2 u_3\big]$ gives
 \begin{align}
   \sigma_{00} - \frac{4}{3}(u_1+u_2+u_3) &= \frac{4}{3}\sum_{\mathrm{cyc}} u_1\big((1-u_2)+(1-u_3)\big) + 12\alpha_2 u_1 u_2 u_3 \ge 0 \qquad (\alpha_2 \ge 0), \\
   \sigma_{00} - \frac{8}{3}(u_1+u_2+u_3) &= \frac{4}{3}\sum_{\mathrm{cyc}} u_1(1-u_2)(1-u_3) + 4(3\alpha_2 - 1) u_1 u_2 u_3 \ge 0 \qquad (\alpha_2 \ge \tfrac{1}{3}),
 \end{align}
-proving \eqref{eq:s00_bound} since $|\hat{\vec{p}}|^2 = 4(u_1 + u_2 + u_3)$.
+proving \eqref{eq:s00_bound}.
 
-\emph{Part 3.} \emph{Necessity:} At the Brillouin-zone corner $\vec{p} = (\pi,\pi,\pi)$ ($u_1 = u_2 = u_3 = 1$, $\hat{p} = (2,2,2)$), $w_{0j} = \frac{1}{3} + \alpha_2$ is equal for $j=1,2,3$, so $v \parallel (1,1,1) = \frac{1}{2}\hat{p}$ is purely longitudinal and vanishes on $\hat{p}^\perp$. On $\hat{p}^\perp$, \eqref{eq:A_sp_exact} gives
+\emph{Part 3.} \emph{Necessity:} At $\vec{p} = (\pi,\pi,\pi)$ ($u = (1,1,1)$, $\hat{p} = (2,2,2)$), $v \parallel \hat{p}$ vanishes on $\hat{p}^\perp$, and \eqref{eq:A_sp_exact} gives
 \begin{equation}
-  K_{\mathrm{eff},T}(\pi,\pi,\pi; \alpha_2) = \left[ \left(\frac{1}{3} + \alpha_2\right) + 3\left(-\frac{1}{3} + \alpha_2\right) \right] I_2 = \left(4\alpha_2 - \frac{2}{3}\right) I_2,
+  K_T(\pi,\pi,\pi;\alpha_2) = \left[\left(\frac{1}{3} + \alpha_2\right) + 3\left(-\frac{1}{3} + \alpha_2\right)\right] I_2 = \left(4\alpha_2 - \frac{2}{3}\right) I_2,
 \end{equation}
-which is strictly negative whenever $\alpha_2 < \frac{1}{6}$.
+which is negative definite for $\alpha_2 < \frac{1}{6}$.
 
-\emph{Sufficiency:} Since $K_{\mathrm{eff}}(\vec{p})$ is real symmetric $3 \times 3$ with longitudinal null vector $\hat{\vec{p}}$, its two transverse eigenvalues $\lambda_1, \lambda_2$ satisfy $\lambda_1, \lambda_2 \ge 0$ iff $e_1 = \Tr(K_{\mathrm{eff}}) \ge 0$ and $e_2 = \lambda_1 \lambda_2 \ge 0$. Multiplying by the strictly positive denominator $\sigma_{00}(\vec{p};\alpha_2) > 0$ ($\vec{p} \neq 0$) yields exact symmetric polynomials $\sigma_{00}\Tr(K_{\mathrm{eff}})$ and $\sigma_{00} e_2(K_{\mathrm{eff}}) = 4(u_1+u_2+u_3) Q(u_1,u_2,u_3;\alpha_2)$ of coordinate degree at most $2$ in each $u_j \in [0,1]$. Converting both polynomials to the tensor-product Bernstein basis $B_r^2(u_1) B_s^2(u_2) B_t^2(u_3) \ge 0$ yields the exact rational coefficients in Table~\ref{tab:bernstein}. Setting $\alpha_2 = \frac{1}{6} + \delta$ with $\delta \ge 0$, every coefficient is a polynomial in $\delta$ with strictly non-negative coefficients: in particular,
-\begin{align}
-  216\alpha_2^2 - 3\alpha_2 - 5 &= \frac{1}{2} + 69\delta + 216\delta^2 > 0, &
-  (6\alpha_2 - 1)(9\alpha_2 - 1) &= 3\delta(1 + 18\delta) \ge 0, \nonumber\\
-  (3\alpha_2 + 1)(6\alpha_2 - 1)^2 &= 18\delta^2(3 + 6\delta) \ge 0, &
-  12\alpha_2^2 + 19\alpha_2 - 3 &= \frac{1}{2} + 23\delta + 12\delta^2 > 0.
-\end{align}
-Hence $Q \ge 0$ and $\sigma_{00}\Tr(K_{\mathrm{eff}}) \ge 0$ globally on $[0,1]^3$ for all $\alpha_2 \ge \frac{1}{6}$, proving $K_{\mathrm{eff}}(\vec{p};\alpha_2) \succeq 0$ everywhere. For $\alpha_2 > \frac{1}{6}$, every $b_{ijk}^Q(\alpha_2) > 0$ except $b_{022}^Q \equiv 0$; since $B_0^2(u_1)B_2^2(u_2)B_2^2(u_3)$ is the unique Bernstein basis monomial supported solely at $(u_1,u_2,u_3) = (0,1,1)$ (up to permutation), $Q(u;\alpha_2) = 0$ on $[0,1]^3$ occurs \emph{exclusively} at $(0,1,1)$, $(1,0,1)$, and $(1,1,0)$, i.e.\ the three face-diagonals $\vec{p} = (\pi,\pi,0)$ and permutations.
+\emph{Sufficiency and zero set:} Since $\sigma_{00}(\vec{p}) > 0$ on $\vec{p} \neq 0$, the two transverse eigenvalues of $K_{\mathrm{eff}}(\vec{p})$ are non-negative iff $\sigma_{00}\Tr(K_{\mathrm{eff}}) \ge 0$ and $\sigma_{00} e_2(K_{\mathrm{eff}}) = 4(u_1+u_2+u_3) Q(u;\alpha_2) \ge 0$. Converting both symmetric degree-$(2,2,2)$ polynomials to the non-negative tensor-product Bernstein basis $B_r^2(u_1)B_s^2(u_2)B_t^2(u_3)$ gives Table~\ref{tab:bernstein}. Writing $\alpha_2 = \frac{1}{6} + \delta$ ($\delta \ge 0$), every entry in Table~\ref{tab:bernstein} is a polynomial in $\delta$ with non-negative coefficients, establishing $Q \ge 0$ and $\sigma_{00}\Tr(K_{\mathrm{eff}}) \ge 0$ on $[0,1]^3$.
 
-\emph{Part 4.} Immediate from \eqref{eq:alpha2_values}: $\frac{4}{9} > \frac{1}{6}$, $0 < \frac{1}{6}$, and $\frac{4}{9}\theta \ge \frac{1}{6} \iff \theta \ge \frac{3}{8} < \frac{2}{5}$. At $(\pi,\pi,\pi)$, $B_{\mathrm{sp}}$ receives contributions from all three spatial planes $(1,2),(1,3),(2,3)$ with $u_0 = 0$ and orthogonal $u_k = 1$, so $w_{ij}(0,1) = \frac{2}{3}$ and on $\hat{\vec{p}}^\perp$ the spatial curl eigenvalue is $|\hat{\vec{p}}|^2 = 12$, giving $B_{\mathrm{sp},T} = 12 \cdot \frac{2}{3} = 8$. Since $K_{\mathrm{eff},T}(\pi,\pi,\pi) = \frac{10}{9}$ for $S_{\mathrm{HC9}}$ and $-\frac{2}{3}$ for $S_{\mathrm{HC11}}$, we obtain
-\begin{equation}
-  \cosh E_{\mathrm{HC9}}(\pi,\pi,\pi) = 1 + \frac{8}{2 \cdot (10/9)} = 1 + \frac{18}{5} = \frac{23}{5},
-\end{equation}
-while $\cosh E_{\mathrm{HC11}}(\pi,\pi,\pi) = 1 + \frac{8}{2(-2/3)} = -5$, yielding $E = \arccosh(5) + i\pi$.
+For strict $\alpha_2 > \frac{1}{6}$, every $b_{ijk}^Q(\alpha_2) > 0$ except $b_{022}^Q \equiv 0$. Since each Bernstein basis term is non-negative, $Q(u;\alpha_2) = 0$ at $u \in [0,1]^3$ iff $B_r^2(u_1)B_s^2(u_2)B_t^2(u_3) = 0$ for every triple $(r,s,t)$ outside the permutation orbit of $(0,2,2)$. Because $B_0^2(x) > 0$ on $[0,1)$, $B_1^2(x) > 0$ on $(0,1)$, and $B_2^2(x) > 0$ on $(0,1]$, any coordinate $u_j \in (0,1)$ makes $B_1^2(u_j) > 0$ and forces a positively weighted term to be non-zero; thus $u \in \{0,1\}^3$, and checking all $8$ vertices against $b_{000}^Q, b_{002}^Q, b_{222}^Q > 0$ leaves exclusively $(0,1,1), (1,0,1), (1,1,0)$. Conversely, at $\alpha_2 = \frac{1}{6}$, $b_{022}^Q = b_{122}^Q = b_{222}^Q = 0$, so on any edge $(t, 1, 1)$ ($t \in [0,1]$) every surviving basis term has $s = t' = 2$, yielding $Q(t, 1, 1; \frac{1}{6}) = \sum_{r=0}^2 b_{r22}^Q(\frac{1}{6}) B_r^2(t) = 0$ identically.
+
+\emph{Part 4.} Immediate from \eqref{eq:alpha2_values}. At $(\pi,\pi,\pi)$, $B_T = 12 w_{12}(0,1) I_2 = 8 I_2$, so $\cosh E_{\mathrm{HC9}}(\pi,\pi,\pi) = 1 + \frac{8}{2(10/9)} = \frac{23}{5}$ and $\cosh E_{\mathrm{HC11}}(\pi,\pi,\pi) = 1 + \frac{8}{2(-2/3)} = -5$ ($E = \arccosh(5) + i\pi$).
 \end{proof}
 
 \section{Theorem 4: Exact 12-Edge Joint-Saturated Spatial-Chair Non-Perturbative Link-RP Breakdown}
 \label{sec:thm4}
 
-Theorem~\ref{thm:bernstein} shows that $S_{\mathrm{HC9}}$ is globally reflection-positive in the weak-coupling Gaussian limit (modulo the measure-zero face-diagonals), while $S_{\mathrm{HC11}}$ already breaks link-RP at weak coupling for every continuous compact gauge group $G$. Does $S_{\mathrm{HC9}}$ retain full \emph{non-perturbative} link-RP at small $\beta > 0$? Our fourth theorem proves that it does not, by an exact strong-coupling obstruction that retains full Gauss-law integration over temporal links.
+We now show that non-perturbative link reflection positivity fails at $O(\tilde{\beta}^2)$ across the entire family $S = c_0 S_0 + c_9 S_9 + c_{11} S_{11}$ (covering $S_{\mathrm{HC9}}$, $S_{\mathrm{HC11}}$, and every convex combination $S_{\mathrm{HC}}(\theta)$) while retaining full Gauss-law integration.
 
-Consider an even 4D periodic torus $\Lambda = (\Z/L\Z)^4$ ($L \ge 4$) and link reflection $\Theta_{1/2}$ across $x_0 = \frac{1}{2}$, which exchanges the $x_0 = 1$ slice with the $x_0 = 0$ slice. Perform exact one-cut temporal gauge fixing on the crossing temporal links $U_0(0, \vec{x}) = I$ for all $\vec{x} \in (\Z/L\Z)^3$ (this is an exact change of Haar variables on a connected slice tree without eliminating Gauss's law, because the remaining temporal links $U_0(t, \vec{x})$ for $t \neq 0$ remain dynamical \cite{OsterwalderSeiler1978,MenottiPelissetto1987}; at $O(\beta^2)$ only crossing loops between $t = 0$ and $t = 1$ contribute to an observable supported strictly on $t = 1$). Let $C_1$ be the oriented 6-link spatial chair on slice $x_0 = 1$,
+On the even periodic torus $\Lambda = (\Z/L\Z)^4$ ($L \ge 4$), write the Boltzmann weight in the standard unnormalized-trace convention $\exp\big(\tilde{\beta}\sum_i c_i \sum_{\mathcal{C} \in \mathcal{O}_i} \RePart\Tr W(\mathcal{C})\big)$, where $\tilde{\beta} = \beta/N$ corresponds to the normalized Wilson convention $\exp\big(\frac{\beta}{N}\sum_i c_i \sum_{\mathcal{C}} \RePart\Tr W(\mathcal{C})\big)$ (omitting the configuration-independent constant shift $1$ in $1 - \frac{1}{N}\RePart\Tr W$ so that the partition function obeys $Z = 1 + O(\tilde{\beta}^2)$). Decompose the action exponent across the link-reflection cuts $x_0 = \frac{1}{2}$ and $x_0 = \frac{L+1}{2}$ into $S_{\mathrm{tot}} = S_+^{\mathrm{nc}} + \theta_{1/2} S_+^{\mathrm{nc}} + S_{\mathrm{cross}}$, where $S_+^{\mathrm{nc}}$ sums all loops supported strictly inside $\Lambda_+^{(1/2)} = \{1 \le x_0 \le L/2\}$ and $S_{\mathrm{cross}}$ sums all loops crossing either cut. Perform exact one-cut temporal gauge fixing $U_0(0, \vec{x}) = I$ for all $\vec{x} \in (\Z/L\Z)^3$ (an exact change of Haar variables on a connected forest without eliminating Gauss's law, since temporal links at $x_0 \neq 0$ remain dynamical \cite{OsterwalderSeiler1978,MenottiPelissetto1987}).
+
+Let $C_1$ be the oriented 6-link spatial chair on slice $x_0 = 1$,
 \begin{equation}
   C_1 : (1,0,0,0) \xrightarrow{+1} \xrightarrow{+2} \xrightarrow{-1} \xrightarrow{+3} \xrightarrow{-2} \xrightarrow{-3} (1,0,0,0),
 \end{equation}
-and let $C_0 = r(C_1)$ be its spatial translate on slice $x_0 = 0$. The union $E_{12} = E(C_1) \cup E(C_0)$ consists of $12$ distinct spatial edges ($6$ on slice $1$ and $6$ on slice $0$). Define the gauge-invariant, real-valued observable supported strictly on the $x_0 \ge 1$ half-space:
+and let $C_0 = \theta_{1/2}(C_1)$ be its translate on slice $x_0 = 0$. Their union $E_{12} = E(C_1) \cup E(C_0)$ consists of $12$ distinct spatial edges. Define the real-valued, gauge-invariant observable supported strictly inside $\Lambda_+^{(1/2)}$:
 \begin{equation}
-  F[U] = e^{-\mathcal{H}_+[U]}\,\ImPart\Tr W(C_1),
+  F_{\tilde{\beta}}[U] = e^{-\tilde{\beta}\,H_+^{\mathrm{nc}}[U]}\,\ImPart\Tr W(C_1), \qquad H_+^{\mathrm{nc}}[U] := \sum_i c_i \sum_{\mathcal{C} \subset \Lambda_+^{(1/2)}} \RePart\Tr W(\mathcal{C}),
   \label{eq:chair_obs}
 \end{equation}
-where $\mathcal{H}_+[U]$ is the part of the action supported strictly in $x_0 \ge 1$ (so that $e^{-\mathcal{H}_+} e^{-\Theta_{1/2}\mathcal{H}_+}$ cancels the non-crossing half-space Boltzmann weights identically, isolating the crossing Boltzmann factor $\exp(-\beta S_{\mathrm{cross}})$ \cite{MenottiPelissetto1987,Eriksson2026}).
+so that $F_{\tilde{\beta}}\,\Theta_{1/2} F_{\tilde{\beta}}$ cancels the non-crossing Boltzmann factor $e^{+\tilde{\beta}(H_+^{\mathrm{nc}} + \theta_{1/2} H_+^{\mathrm{nc}})}$ identically (equivalently, writing $S_+^{\mathrm{nc}} = -H_+^{\mathrm{nc}}$, $F_{\tilde{\beta}} = e^{+\tilde{\beta} S_+^{\mathrm{nc}}}\,\ImPart\Tr W(C_1)$), leaving solely the crossing Boltzmann factor $e^{+\tilde{\beta} H_{\mathrm{cross}}[U]}$.
 
-\begin{theorem}[Exact 12-Edge Joint-Saturated $O(\beta^2)$ Non-Perturbative Link-RP Obstruction]
+\begin{theorem}[Exact 12-Edge Joint-Saturated $O(\tilde{\beta}^2)$ Non-Perturbative Link-RP Obstruction]
 \label{thm:link_rp_obstruction}
-Let $G = \SU(N)$ ($N \ge 3$) or $G = \Uone$ ($N = 1$) on $\Lambda = (\Z/L\Z)^4$ ($L \ge 4$ even), with Boltzmann weight $\exp\!\big(\tilde{\beta}\sum_{i} c_i \sum_{\mathcal{C} \in \mathcal{O}_i} \RePart\Tr W(\mathcal{C})\big)$, where $\tilde{\beta} = \beta/N$ corresponds to the normalized Wilson convention $\frac{\beta}{N}\RePart\Tr W$. For any action of the form $S = c_0 S_0 + c_9 S_9$ ($c_9 > 0$) or $S = c_0 S_0 + c_{11} S_{11}$ ($c_{11} > 0$) with arbitrary $c_0 \in \R$:
+Let $G = \SU(N)$ ($N \ge 3$) or $G = \Uone$ ($N = 1$) on $\Lambda = (\Z/L\Z)^4$ ($L \ge 4$ even), with action $S = c_0 S_0 + c_9 S_9 + c_{11} S_{11}$ where $c_0 \in \R$ is arbitrary and $c_9, c_{11} \in \R$ are not both zero. Then:
 \begin{enumerate}
-\item \emph{(Exact Joint-Saturation Elimination of Plaquettes)} Every crossing plaquette carries exactly $2$ spatial edges, while every crossing 8-link loop carries at most $6$ spatial edges. Since $2 + 6 = 8 < 12$, no product of two crossing loops containing any plaquette can cover all $12$ distinct spatial edges of $E_{12}$. Hence every $c_0^2$ and $c_0 c_j$ term vanishes identically by Haar orthogonality $\int_G U_{ab}\,dU = 0$ at $O(\tilde{\beta}^2)$.
-\item \emph{(Exact General-$\SU(N)$ and $\Uone$ Weingarten Contraction)} Expanding $\exp(-\tilde{\beta} S_{\mathrm{cross}})$ to $O(\tilde{\beta}^2)$ yields the exact asymptotic correlator
+\item \emph{(Exact Joint-Saturation Elimination of Plaquettes)} Every crossing plaquette carries $2$ spatial edges, while every crossing 8-link loop carries at most $6$ spatial edges. Since $2 + 6 = 8 < 12$, every $c_0^2$, $c_0 c_9$, and $c_0 c_{11}$ contribution to $\langle F_{\tilde{\beta}}\,\Theta_{1/2} F_{\tilde{\beta}} \rangle_{\tilde{\beta}}$ vanishes identically at $O(\tilde{\beta}^2)$.
+\item \emph{(Exact General-$\SU(N)$ and $\Uone$ Weingarten Contraction and Vanishing Mixed Term)} The mixed $c_9 c_{11}$ exact-cover count vanishes identically, and the leading $O(\tilde{\beta}^2)$ correlator is
 \begin{align}
-  \langle F\,\Theta_{1/2} F \rangle_{\tilde{\beta}} &= -\frac{\tilde{\beta}^2 c_9^2}{8 N^2} + O(\tilde{\beta}^3) = -\frac{\beta^2 c_9^2}{8 N^4} + O(\beta^3) < 0 \qquad (S = c_0 S_0 + c_9 S_9,\ c_9 > 0),
-  \label{eq:chair_hc9}\\
-  \langle F\,\Theta_{1/2} F \rangle_{\tilde{\beta}} &= -\frac{\tilde{\beta}^2 c_{11}^2}{4 N^2} + O(\tilde{\beta}^3) = -\frac{\beta^2 c_{11}^2}{4 N^4} + O(\beta^3) < 0 \qquad (S = c_0 S_0 + c_{11} S_{11},\ c_{11} > 0).
-  \label{eq:chair_hc11}
+  \langle F_{\tilde{\beta}}\,\Theta_{1/2} F_{\tilde{\beta}} \rangle_{\tilde{\beta}}
+  &= -\frac{\tilde{\beta}^2}{N^2}\left(\frac{c_9^2}{8} + \frac{c_{11}^2}{4}\right) + O(\tilde{\beta}^3) \nonumber\\
+  &= -\frac{\beta^2}{N^4}\left(\frac{c_9^2}{8} + \frac{c_{11}^2}{4}\right) + O(\beta^3) < 0.
+  \label{eq:chair_combined}
 \end{align}
-In particular, both $S_{\mathrm{HC9}}$ ($c_9 = \frac{1}{72}$) and $S_{\mathrm{HC11}}$ ($c_{11} = \frac{1}{48}$) violate non-perturbative link reflection positivity for all sufficiently small $\beta > 0$ for every $\SU(N)$ ($N \ge 3$) and $\Uone$, whereas Osterwalder--Seiler \emph{site} reflection positivity holds for both actions at all $\beta > 0$ and all compact gauge groups $G$.
+In particular, $S_{\mathrm{HC9}}$, $S_{\mathrm{HC11}}$, and every interior convex combination $S_{\mathrm{HC}}(\theta)$ ($\theta \in [0,1]$, including $S_{\mathrm{HC}}(2/5)$) violate non-perturbative link reflection positivity for all sufficiently small $\beta > 0$ for every $\SU(N)$ ($N \ge 3$) and $\Uone$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Since $F$ is real-valued, $\Theta_{1/2}(F) = e^{-\Theta_{1/2}\mathcal{H}_+}\ImPart\Tr W(C_0)$, and cancelling $e^{-\mathcal{H}_+ - \Theta_{1/2}\mathcal{H}_+}$ leaves
+Because $F_{\tilde{\beta}}$ is real-valued, $(\Theta_{1/2} F_{\tilde{\beta}})[U] = e^{-\tilde{\beta}\theta_{1/2} H_+^{\mathrm{nc}}[U]}\ImPart\Tr W(C_0)$. Cancelling $e^{\tilde{\beta}(H_+^{\mathrm{nc}} + \theta_{1/2}H_+^{\mathrm{nc}})}$ leaves
 \begin{equation}
-  Z\,\langle F\,\Theta_{1/2} F \rangle_{\tilde{\beta}} = \int \prod_{e} dU_e\; \ImPart\Tr W(C_1)\,\ImPart\Tr W(C_0)\,e^{-\tilde{\beta} S_{\mathrm{cross}}[U]},
+  Z\,\langle F_{\tilde{\beta}}\,\Theta_{1/2} F_{\tilde{\beta}} \rangle_{\tilde{\beta}} = \int \prod_{e} dU_e\; \ImPart\Tr W(C_1)\,\ImPart\Tr W(C_0)\,e^{+\tilde{\beta} H_{\mathrm{cross}}[U]},
 \end{equation}
-with $Z = 1 + O(\tilde{\beta}^2)$. Write
+with $Z = 1 + O(\tilde{\beta}^2)$. Expand
 \begin{align}
   \ImPart\Tr W(C_1)\,\ImPart\Tr W(C_0)
   &= \frac{1}{4}\Big(\Tr W(C_1)\Tr W(C_0^{-1}) + \Tr W(C_1^{-1})\Tr W(C_0) \nonumber\\
   &\qquad - \Tr W(C_1)\Tr W(C_0) - \Tr W(C_1^{-1})\Tr W(C_0^{-1})\Big).
 \end{align}
-By Haar invariance on each of the $12$ distinct spatial edges $e \in E_{12}$, a term in the $\tilde{\beta}$-expansion survives integration only if every edge $e \in E_{12}$ appears with non-vanishing integral. Each edge of $E_{12}$ appears once in $W(C_1) W(C_0^{\pm 1})$. For $G = \Uone$ and $G = \SU(N)$ with $N \ge 3$, $\int U_{ab}\,dU = 0$ and $\int U_{ab} U_{cd}\,dU = 0$ (and a baryon contraction $\int U U U\,dU$ at $N = 3$ on one edge would require $2$ action incidences on that single edge, leaving at most $10$ action incidences for the remaining $11$ uncovered edges). Therefore every edge $e \in E_{12}$ must be paired with its exact inverse $U_e^\dagger$ by the two inserted crossing loops $\mathcal{L}_1, \mathcal{L}_2$.
+Each of the $12$ distinct edges $e \in E_{12}$ appears once in $W(C_1)W(C_0^{\pm 1})$. For $G = \Uone$ and $G = \SU(N)$ ($N \ge 3$), $\int U_{ab}\,dU = 0$ and $\int U_{ab}U_{cd}\,dU = 0$ (and a baryon contraction $\int UUU\,dU$ at $N = 3$ on one edge would consume $2$ action incidences on that edge, leaving at most $10$ action incidences for the remaining $11$ edges). Thus any non-vanishing $O(\tilde{\beta}^2)$ pair $(\mathcal{L}_1, \mathcal{L}_2)$ must pair every edge $e \in E_{12}$ with its exact inverse $U_e^\dagger$ (multiplicity $(1,1)$ per link). Since $2 + 6 = 8 < 12$, all plaquette terms vanish (Part~1).
 
-\emph{Part 1.} Any crossing plaquette contains $2$ temporal links and $2$ spatial links, and any crossing 8-link loop contains at least $2$ temporal links and at most $6$ spatial links. Hence $2 + 6 = 8 < 12$ and $2 + 2 = 4 < 12$, so all plaquette contributions vanish identically at $O(\tilde{\beta}^2)$.
-
-\emph{Part 2.} A crossing 8-link loop supported inside $E_{12}$ must have $2$ temporal links and $6$ spatial links forming a subset of $E_{12}$; two such loops $(\mathcal{L}_1, \mathcal{L}_2)$ cover all $12$ edges iff their spatial edge sets partition $E_{12}$ disjointly into two 6-edge sets, with each edge traversed in the exact opposite direction to $C_1 \cup C_0^{-1}$ (contributing to the positive $T_-$ channel $\Tr W(C_1)\Tr W(C_0^{-1})$) or to $C_1 \cup C_0$ (contributing to the negative $T_+$ channel $-\Tr W(C_1)\Tr W(C_0)$).
-
-Because every edge $e \in E_{12}$ is covered exactly once by $U_e$ and exactly once by $U_e^\dagger$ (multiplicity $(1,1)$ per link), the exact Weingarten formula \cite{Weingarten1978,Collins2003} on each of the $12$ independent links reduces to the elementary rank-1 identity
+For Part~2, every surviving pair $(\mathcal{L}_1, \mathcal{L}_2)$ consists of two crossing 8-link loops (each carrying $6$ spatial edges inside $E_{12}$ and $2$ temporal links at $x_0 = 0$ fixed to $I$) that partition $E_{12}$ disjointly with reversed orientation against $C_1 \cup C_0^{-1}$ (positive $T_-$ channel) or $C_1 \cup C_0$ (negative $T_+$ channel). Because every link in $E_{12}$ has multiplicity $(1,1)$, the Weingarten integral \cite{Weingarten1978,Collins2003} reduces on each of the $12$ independent edges to
 \begin{equation}
-  \int_{G} (U_e)_{ab} (U_e^\dagger)_{cd}\,dU_e = \frac{1}{N}\,\delta_{ad}\,\delta_{bc},
+  \int_G (U_e)_{ab} (U_e^\dagger)_{cd}\,dU_e = \frac{1}{N}\,\delta_{ad}\,\delta_{bc},
   \label{eq:weingarten_11}
 \end{equation}
-which holds identically for all $N \ge 3$ ($\SU(N)$) and $N = 1$ ($\Uone$) with zero subleading Weingarten corrections. Applying \eqref{eq:weingarten_11} across all $12$ edges replaces each edge-pair with a pair of Kronecker deltas, reducing $\Tr W(C_1)\Tr W(C_0^{\pm 1})\Tr W(\mathcal{L}_1)\Tr W(\mathcal{L}_2)$ to $N^{L_{\mathrm{idx}} - 12}$, where $L_{\mathrm{idx}}$ is the number of closed color-index loops formed by the contraction.
-
-Exhaustive geometric enumeration of all crossing loops supported inside $E_{12}$ (independently verified in Layers~2 and~4) yields:
+exact for all $N \ge 3$ and $N = 1$, reducing each four-trace contraction to $N^{L_{\mathrm{idx}} - 12}$. Exhaustive geometric enumeration of crossing loops supported inside $E_{12}$ (independently verified in Layers~2 and~4) yields:
 \begin{itemize}
-\item For \textbf{Orbit~9} ($\mathcal{O}_9$): there are exactly $10$ unoriented crossing loops supported inside $E_{12}$, forming exactly $n_{T_-} = 4$ ordered exact covers in $T_-$ and $n_{T_+} = 6$ ordered exact covers in $T_+$. Every ordered cover in both channels produces exactly $L_{\mathrm{idx}} = 10$ closed color-index loops.
-\item For \textbf{Orbit~11} ($\mathcal{O}_{11}$): there are exactly $4$ unoriented crossing loops supported inside $E_{12}$, forming $n_{T_-} = 0$ ordered exact covers in $T_-$ and $n_{T_+} = 4$ ordered exact covers in $T_+$, each with $L_{\mathrm{idx}} = 10$ closed color-index loops.
+\item \textbf{Orbit~9 ($\mathcal{O}_9$):} $10$ unoriented supported crossing loops, forming $n_{T_-}^{(9,9)} = 4$ ordered exact covers in $T_-$ and $n_{T_+}^{(9,9)} = 6$ in $T_+$, every cover having $L_{\mathrm{idx}} = 10$ closed color-index loops.
+\item \textbf{Orbit~11 ($\mathcal{O}_{11}$):} $4$ unoriented supported crossing loops, forming $n_{T_-}^{(11,11)} = 0$ ordered covers in $T_-$ and $n_{T_+}^{(11,11)} = 4$ in $T_+$, every cover having $L_{\mathrm{idx}} = 10$.
+\item \textbf{Mixed $(\mathcal{O}_9, \mathcal{O}_{11})$ pairs:} $n_{T_-}^{(9,11)} = n_{T_+}^{(9,11)} = 0$ ordered exact covers (no supported Orbit-9 loop is edge-disjoint complementary to any supported Orbit-11 loop inside $E_{12}$).
 \end{itemize}
-Collecting the exact expansion prefactors ($\frac{1}{2!}$ from $\exp(-\tilde{\beta} S_{\mathrm{cross}})$, $(\frac{\tilde{\beta} c_j}{2})^2$ from $\RePart\Tr W = \frac{1}{2}(\Tr W + \Tr W^\dagger)$, factor $\frac{2}{4} = \frac{1}{2}$ from the two conjugate terms in $\ImPart\Tr W(C_1)\ImPart\Tr W(C_0)$, and $N^{10-12} = N^{-2}$ from \eqref{eq:weingarten_11}) gives
+Collecting the exact prefactors ($\frac{1}{2!}$ from the exponential, $(\frac{\tilde{\beta}}{2})^2$ from $\RePart\Tr W$, $\frac{2}{4} = \frac{1}{2}$ from the two conjugate terms in $\ImPart\cdot\ImPart$, and $N^{10-12} = N^{-2}$) yields
 \begin{equation}
-  \langle F\,\Theta_{1/2} F \rangle_{\tilde{\beta}} = \frac{\tilde{\beta}^2 c_j^2}{16 N^2}\,(n_{T_-} - n_{T_+}) + O(\tilde{\beta}^3),
+  \langle F_{\tilde{\beta}}\,\Theta_{1/2} F_{\tilde{\beta}} \rangle_{\tilde{\beta}}
+  = \frac{\tilde{\beta}^2}{16 N^2}\Big((4 - 6)c_9^2 + (0 - 4)c_{11}^2\Big) + O(\tilde{\beta}^3)
+  = -\frac{\tilde{\beta}^2}{N^2}\left(\frac{c_9^2}{8} + \frac{c_{11}^2}{4}\right) + O(\tilde{\beta}^3). \qedhere
 \end{equation}
-which evaluates to $-\frac{\tilde{\beta}^2 c_9^2}{8N^2} + O(\tilde{\beta}^3)$ for $S = c_0 S_0 + c_9 S_9$ and $-\frac{\tilde{\beta}^2 c_{11}^2}{4N^2} + O(\tilde{\beta}^3)$ for $S = c_0 S_0 + c_{11} S_{11}$ (and substituting $\tilde{\beta} = \beta/N$ gives the normalized-action form $-\frac{\beta^2 c_9^2}{8N^4}$ and $-\frac{\beta^2 c_{11}^2}{4N^4}$).
 \end{proof}
 
 \begin{remark}[The $\SU(2)$ Special Case ($N = 2$)]
-Because the fundamental character of $\SU(2)$ is real-valued ($\Tr W \in \R$), $\ImPart\Tr W(C_1) \equiv 0$ identically for $N = 2$. For $S_{\mathrm{HC11}}$, link-RP still fails unconditionally for $\SU(2)$ in the weak-coupling regime because $K_{\mathrm{eff},T}(\pi,\pi,\pi) = -\frac{2}{3}I_2 < 0$ is independent of the gauge group $G$. Determining whether an even-parity (real-character) strong-coupling observable breaks link-RP for $S_{\mathrm{HC9}}$ at $N = 2$ remains an explicit open problem (Section~\ref{sec:verification}).
+Since $\Tr W \in \R$ for $\SU(2)$, $\ImPart\Tr W(C_1) \equiv 0$. For $S_{\mathrm{HC11}}$, link-RP still fails for $\SU(2)$ at weak coupling because $K_T(\pi,\pi,\pi) = -\frac{2}{3}I_2 < 0$ for every compact group. Whether an even-parity observable breaks small-$\beta$ link-RP for $S_{\mathrm{HC9}}$ at $N = 2$ remains open (Section~\ref{sec:verification}).
 \end{remark}
 
-\section{Theorem 5: Certified Dual-Interval 4D Dispersion, \texorpdfstring{$O(a^4)$}{O(a4)} Cancellation, and Radiative Margin}
+\section{Theorem 5: Unit-Normalized \texorpdfstring{$O(a^4)$}{O(a4)} Eigenvalues, Certified Dispersion Table, and Conditional Stability Margin}
 \label{sec:thm5}
 
-To compare the spectral quality of $S_{\mathrm{HC9}}$, $S_{\mathrm{HC}}(2/5)$, and $S_{\mathrm{HC11}}$ against Wilson and Symanzik across the full 4D Brillouin zone, we evaluate both exact $O(a^4)$ null-wave artifacts and certified dispersion energies $E(\vec{p})$ across seven canonical momenta using two independent arbitrary-precision interval engines (\texttt{python-flint} Arb at $256$-bit precision and \texttt{mpmath.iv} at $85$ decimal digits, with exact rational outward rounding).
-
-\begin{theorem}[Certified 4D Dispersion, Pythagorean $O(a^4)$ Cancellation, and Strict Interior Radiative Margin]
+\begin{theorem}[Unit-Normalized $O(a^4)$ Null-Wave Eigenvalues, Certified Pointwise 4D Dispersion, and Conditional Stability Margin]
 \label{thm:dispersion}
 \leavevmode
 \begin{enumerate}
-\item \emph{(Exact $O(a^4)$ Null-Wave Dispersion Artifacts)} Along $k(t) = t\,v$ ($v^2 = 0$), expanding the transverse dispersion eigenvalue in powers of $t$ yields $O(t^2) = O(t^4) = 0$ for every $O(a^2)$-improved action, with exact $O(t^6)$ coefficients:
+\item \emph{(Exact Unit-Normalized $O(a^4)$ Null-Wave Kernel Eigenvalues)} Along $k(t) = t\,v$ ($v^2 = 0$), let $\lambda(t\,v; \epsilon) = \epsilon^\dagger M(t\,v)\epsilon / \|\epsilon\|^2$ denote the unit-normalized Rayleigh quotient of the 4D kernel $M(k)$ in \eqref{eq:3basis} ($\|\epsilon\| = 1$, $\epsilon \perp \hat{k}$). Every $O(a^2)$-improved action has $O(t^2) = O(t^4) = 0$, with exact $O(t^6)$ coefficients:
 \begin{itemize}
-\item On the Pythagorean null wave $v_1 = (5i, 4, 3, 0)$: Symanzik, $S_{\mathrm{HC11}}$, and $S_{\mathrm{HC7}}$ all yield $+60$; $S_{\mathrm{HC9}}$ yields $-90$; and the convex combination $S_{\mathrm{HC}}(2/5) = \frac{1}{3}S_0 + \frac{1}{180}S_9 + \frac{1}{80}S_{11}$ cancels the $O(a^4)$ artifact identically ($0$).
-\item On the 3D off-axis null wave $v_2 = (3i, 2, 2, 1)$: Symanzik, $S_{\mathrm{HC11}}$, and $S_{\mathrm{HC7}}$ yield $+\frac{7}{2}$, while $S_{\mathrm{HC9}}$ yields $-\frac{1}{2}$ (a $7\times$ reduction in magnitude) and $S_{\mathrm{HC}}(2/5)$ yields $+\frac{19}{10}$.
+\item On $v_1 = (5i, 4, 3, 0)$ with out-of-plane unit polarization $\epsilon_{\mathrm{out}} = (0, 0, 0, 1)$:
+\begin{equation}
+  \lambda_{\mathrm{out}}(t\,v_1) = (120 - 675\alpha_2)\,t^6 + O(t^8),
+\end{equation}
+giving $+120$ for Symanzik, $S_{\mathrm{HC11}}$, and $S_{\mathrm{HC7}}$; $-180$ for $S_{\mathrm{HC9}}$; and exact cancellation ($0$) for $S_{\mathrm{HC}}(2/5)$ ($\alpha_2 = \frac{8}{45}$). By contrast, the second (in-plane) transverse branch on $v_1$ is $\alpha_2$-independent, with dispersion factor $w_{01}w_{02}\hat{k}_0^2 + w_{01}w_{12}\hat{k}_1^2 + w_{02}w_{12}\hat{k}_2^2 = 45\,t^6 + O(t^8)$, and does not cancel at $\theta = 2/5$.
+\item On $v_2 = (3i, 2, 2, 1)$ with unit polarization $\epsilon = \frac{1}{\sqrt{2}}(0, 1, -1, 0)$:
+\begin{equation}
+  \lambda(t\,v_2; \epsilon) = \left(\frac{7}{2} - 9\alpha_2\right) t^6 + O(t^8),
+\end{equation}
+giving $+\frac{7}{2}$ for Symanzik, $S_{\mathrm{HC11}}$, and $S_{\mathrm{HC7}}$; $-\frac{1}{2}$ for $S_{\mathrm{HC9}}$ (a $7\times$ reduction in magnitude on this polarization); and $+\frac{19}{10}$ for $S_{\mathrm{HC}}(2/5)$.
 \end{itemize}
-\item \emph{(Certified Dual-Interval 4D Dispersion Spectrum)} Table~\ref{tab:dispersion} gives rigorous, mutually consistent 10-digit enclosures (underlying interval hull width $< 2.1 \times 10^{-75}$) for the gluon dispersion energies across seven canonical momenta. In particular:
+\item \emph{(Certified Dual-Interval Dispersion at Selected Canonical Momenta and Polarizations)} Table~\ref{tab:dispersion} gives rigorous, mutually consistent enclosures (Arb $256$-bit $\cup$ \texttt{mpmath.iv} $85$-digit, hull width $< 2.1 \times 10^{-75}$) at seven canonical momenta and specified polarizations. Specifically:
 \begin{itemize}
-\item Symanzik collides into a complex-conjugate ghost pair \emph{already} at $(\pi/2,\pi/2,0)$ and $(\pi/2,\pi/2,\pi/2)$ (well inside the interior of the Brillouin zone), in addition to its $\vec{p} = 0$ real ghost pole $E_{\mathrm{ghost}}(0) = \arccosh(7) \in [2.6339157938, 2.6339157939]$.
-\item Both $S_{\mathrm{HC9}}$ and $S_{\mathrm{HC}}(2/5)$ remain strictly real, positive, ghost-free, and oscillation-free all the way to the Brillouin-zone corner $(\pi,\pi,\pi)$.
-\item Remarkable broadband accuracy of $S_{\mathrm{HC}}(2/5)$: its relative dispersion error $|E(\vec{p}) - |\vec{p}||/|\vec{p}|$ is $0.0039\%$ at $(\pi/4,0,0)$ ($6\times$ smaller than Symanzik), $0.254\%$ at $(\pi/2,0,0)$ ($8\times$ smaller than Symanzik), $0.930\%$ at $(\pi/2,\pi/2,0)$, $2.94\%$ at $(\pi/2,\pi/2,\pi/2)$, and only $\mathbf{4.36\%}$ at the corner $(\pi,\pi,\pi)$ (compared to $51.59\%$ for Wilson and complex ghost pairs for Symanzik).
+\item Symanzik collides into a complex-conjugate ghost pair already at $(\pi/2, \pi/2, 0)$ and $(\pi/2, \pi/2, \pi/2)$, in addition to its $\vec{p} = 0$ real ghost pole $E_{\mathrm{ghost}}(0) = \arccosh(7) \in [2.6339157938, 2.6339157939]$.
+\item At $(\pi/4, 0, 0)$ and $(\pi/2, 0, 0)$, all unit-hypercube $O(a^2)$-improved actions achieve $0.0039\%$ and $0.254\%$ relative error ($6\times$ and $8\times$ smaller than Symanzik). At $(\pi, \pi, \pi)$, $S_{\mathrm{HC}}(2/5)$ attains $E = 5.203976$ ($4.36\%$ pointwise error against $\sqrt{3}\pi$, though intermediate body-diagonal points reach $6.12\%$ at $(2\pi/3, 2\pi/3, 2\pi/3)$ and $6.98\%$ at $(3\pi/4, 3\pi/4, 3\pi/4)$).
+\item \emph{(Universal In-Plane Face-Diagonal Branch)} On $(p, p, 0)$ ($u = \sin^2(p/2) \in (0,1)$), the second physical polarization $\epsilon_{--} = \frac{1}{\sqrt{2}}(1, -1, 0)$ satisfies the exact $\alpha_2$-independent dispersion law
+\begin{equation}
+  \cosh E_{--}(p, p, 0) = \frac{1 + 3u}{1 - u},
+  \label{eq:inplane_div}
+\end{equation}
+which is strictly real and positive for all $p \in (0, \pi)$ and diverges logarithmically as $p \uparrow \pi$ (reflecting the universal ceiling $K_{\mathrm{eff},--}(\pi,\pi,0) = 0$ of Theorem~\ref{thm:universal}). Hence no global uniform relative-error bound holds across the entire Brillouin zone.
 \end{itemize}
-\item \emph{(Global Classical Coercivity and Strict Interior Radiative Stability Margin)} Every action in the convex family $S_{\mathrm{HC}}(\theta)$ ($\theta \in [0,1]$) obeys the global nonlinear coercivity bound $S_{\mathrm{HC}}(\theta)[U] \ge \frac{1}{3} S_0[U] \ge 0$ for all gauge fields $U$ and all compact groups $G$, vanishing if and only if every plaquette is flat ($W_P = I$). Moreover, because $c_0 = \frac{1}{3} > 0$, $c_9 = \frac{1}{72} > 0$, and $\alpha_2 = \frac{4}{9} > \frac{1}{6}$ all lie strictly in the interior of their respective positivity domains, any smooth perturbative renormalization trajectory $c_i(g^2) = c_i^{(0)} + g^2 c_i^{(1)} + O(g^4)$ supported on the unit-hypercube basis preserves strict weight positivity, Osterwalder--Seiler site-RP, global coercivity, and global marginal Gaussian link-RP across a non-empty weak-coupling window $g^2 \in [0, g_*^2)$ with $g_*^2 > 0$.
+\item \emph{(Global Classical Coercivity and Conditional Weak-Coupling Stability Margin)} Every $S_{\mathrm{HC}}(\theta)$ ($\theta \in [0,1]$) obeys the global nonlinear coercivity bound $S_{\mathrm{HC}}(\theta)[U] \ge \frac{1}{3}S_0[U] \ge 0$, vanishing iff every plaquette is flat. Furthermore, along any smooth weak-coupling trajectory $c(g^2) = c^{(0)} + g^2 c^{(1)} + O(g^4)$ in the 13-orbit unit-hypercube basis starting at $S_{\mathrm{HC}}(\theta)$ ($\theta \in (\frac{3}{8}, 1]$) that preserves non-negativity on unoccupied orbits ($c_j(g^2) \ge 0$) and satisfies $w_{\mathrm{norm}}(g^2) = 1$ and $a_1(g^2) \le 0$ (in particular, any trajectory remaining on the non-negative on-shell $O(a^2)$-improved manifold $a_1(g^2) = a_2(g^2) = 0$), there exists $g_*^2 > 0$ such that for all $g^2 \in [0, g_*^2)$, strict weight positivity on the occupied orbits ($c_0(g^2) > 0, c_9(g^2) > 0$), Wilson coercivity $S \ge c_0(g^2) S_0$, all-coupling site-RP, and global marginal Gaussian link-RP ($K_{\mathrm{eff}}(\vec{p}; g^2) \succeq 0$) all persist.
 \end{enumerate}
 \end{theorem}
 
 \begin{table}[t]
 \centering
-\caption{Certified dual-interval (Arb $256$-bit $\cup$ \texttt{mpmath.iv} $85$-digit, hull width $< 2.1 \times 10^{-75}$) free gluon dispersion energies $E(\vec{p})$ (rounded to $6$ digits; full $10$-digit outward-rounded brackets are archived in \texttt{certs/interval\us cert.json}) and relative errors $\delta = |E - |\vec{p}||/|\vec{p}|$ across seven canonical 3D momenta. Out-of-plane polarization $\epsilon = (0,0,1)$ is shown at $(p_1, p_2, 0)$ (where the universal face-diagonal mode $\epsilon_{--}$ decouples at $(\pi,\pi,0)$). For complex ghost pairs (Symanzik), $E_{\mathrm{re}} \pm i E_{\mathrm{im}}$ is reported; for oscillatory poles ($S_{\mathrm{HC11}}$), $E_{\mathrm{re}} + i\pi$ is reported.}
+\caption{Certified dual-interval (Arb $256$-bit $\cup$ \texttt{mpmath.iv} $85$-digit, hull width $< 2.1 \times 10^{-75}$) free gluon dispersion energies $E(\vec{p})$ (rounded to $6$ digits; full $10$-digit outward-rounded brackets in \texttt{certs/interval\us cert.json}) and pointwise relative errors $|E - |\vec{p}||/|\vec{p}|$ at seven canonical momenta. At $(p_1, p_2, 0)$, the out-of-plane polarization $\epsilon = (0,0,1)$ is listed; the complementary in-plane branch satisfies \eqref{eq:inplane_div} identically for all unit-hypercube actions (giving $E_{--}(\frac{\pi}{2}, \frac{\pi}{2}, 0) = \arccosh(5) \approx 2.292432$, $3.19\%$ error, and diverging as $p \uparrow \pi$).}
 \label{tab:dispersion}
 \renewcommand{\arraystretch}{1.15}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{2.9pt}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 $\vec{p}$ & Wilson $S_0$ & Symanzik (LW) & $S_{\mathrm{HC9}}$ ($\alpha_2=\frac{4}{9}$) & $S_{\mathrm{HC}}(2/5)$ ($\alpha_2=\frac{8}{45}$) & $S_{\mathrm{HC11}}$ ($\alpha_2=0$) \\
@@ -558,67 +586,75 @@ $\vec{p}$ & Wilson $S_0$ & Symanzik (LW) & $S_{\mathrm{HC9}}$ ($\alpha_2=\frac{4
 $(\frac{\pi}{4},0,0)$ & $0.747819$ ($4.78\%$) & $0.785584$ ($0.024\%$) & $0.785368$ ($0.0039\%$) & $0.785368$ ($0.0039\%$) & $0.785368$ ($0.0039\%$) \\
 $(\frac{\pi}{2},0,0)$ & $1.316958$ ($16.2\%$) & $1.603497$ ($2.08\%$) & $1.566799$ ($0.254\%$) & $1.566799$ ($0.254\%$) & $1.566799$ ($0.254\%$) \\
 $(\pi,0,0)$ & $1.762747$ ($43.9\%$) & $2.25677 \pm 0.59450 i$ & $2.633916$ ($16.2\%$) & $2.633916$ ($16.2\%$) & $2.633916$ ($16.2\%$) \\
-$(\frac{\pi}{2},\frac{\pi}{2},0)$ & $1.762747$ ($20.6\%$) & $2.20927 \pm 0.52007 i$ & $1.924847$ ($13.4\%$) & $2.200789$ ($0.930\%$) & $2.477889$ ($11.5\%$) \\
-$(\pi,\pi,0)$ & $2.292432$ ($48.4\%$) & $2.52614 \pm 0.88191 i$ & $1.973294$ ($55.6\%$) & $3.354516$ ($24.5\%$) & $2.633916 + i\pi$ \\
+$(\frac{\pi}{2},\frac{\pi}{2},0)_{\mathrm{out}}$ & $1.762747$ ($20.6\%$) & $2.20927 \pm 0.52007 i$ & $1.924847$ ($13.4\%$) & $2.200789$ ($0.930\%$) & $2.477889$ ($11.5\%$) \\
+$(\pi,\pi,0)_{\mathrm{out}}$ & $2.292432$ ($48.4\%$) & $2.52614 \pm 0.88191 i$ & $1.973294$ ($55.6\%$) & $3.354516$ ($24.5\%$) & $2.633916 + i\pi$ \\
 $(\frac{\pi}{2},\frac{\pi}{2},\frac{\pi}{2})$ & $2.063437$ ($24.2\%$) & $2.42402 \pm 0.65855 i$ & $2.310815$ ($15.1\%$) & $2.800651$ ($2.94\%$) & $3.464758$ ($27.3\%$) \\
-$(\pi,\pi,\pi)$ & $2.633916$ ($51.6\%$) & $2.81121 \pm 0.92835 i$ & $2.207174$ ($59.4\%$) & $\mathbf{5.203976}$ ($\mathbf{4.36\%}$) & $2.292432 + i\pi$ \\
+$(\pi,\pi,\pi)$ & $2.633916$ ($51.6\%$) & $2.81121 \pm 0.92835 i$ & $2.207174$ ($59.4\%$) & $5.203976$ ($4.36\%$) & $2.292432 + i\pi$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{proof}
-Part~1 follows by direct exact rational expansion of the transverse generalized eigenvalue of \eqref{eq:3basis} along $k(t) = t\,v$ through $O(t^6)$ (certified in Layer~2 and checked in Lean~4 for the Pythagorean cancellation $3\cdot 60 + 2(-90) = 0$ and the $7\times$ gain). Part~2 is established by evaluating the exact rational formulas for $\cosh E(\vec{p})$ (and solving the quadratic Symanzik equation in $\cosh E$) simultaneously in $256$-bit Arb ball arithmetic and $85$-digit \texttt{mpmath.iv} interval arithmetic with verified outward rounding (Layer~3, \texttt{certs/interval\us cert.json}); full 10-digit \texttt{[lo, hi]} brackets are archived in the repository. Part~3 is immediate from $c_0 = \frac{1}{3} > 0$, $S_i[U] \ge 0$, and continuity of the strict inequalities $c_0(g^2) > 0$, $c_9(g^2) > 0$, and $\alpha_2(g^2) > \frac{1}{6}$ in a neighborhood of $g^2 = 0$.
+Part~1 follows by exact Taylor expansion of the unit-normalized Rayleigh quotient $\epsilon^\dagger M(t\,v)\epsilon / \|\epsilon\|^2$ from \eqref{eq:3basis} through $O(t^6)$ (certified in Layer~2). Part~2 is verified by simultaneous $256$-bit Arb and $85$-digit \texttt{mpmath.iv} evaluation (Layer~3); equation \eqref{eq:inplane_div} follows directly from \eqref{eq:A_sp_exact} at $(p,p,0)$, where $B_{--} = 8u$ and $K_{\mathrm{eff},--} = 1 - u$, giving $\cosh E_{--} = 1 + \frac{8u}{2(1-u)} = \frac{1+3u}{1-u}$. For Part~3, $c_0(0) = \frac{1}{3} > 0$, $c_9(0) = \frac{\theta}{72} > 0$, and $\alpha_2(0) = \frac{4}{9}\theta > \frac{1}{6}$ are strict inequalities; hence for small $g^2 \ge 0$ along the specified trajectory, $c_0(g^2) > 0$, $c_9(g^2) > 0$, and $\eta(g^2) := -8 a_1(g^2) \ge 0$ is small with $\tilde{\alpha}_2 := \alpha_2(g^2)/(1 - 3\eta) > \frac{1}{6}$. Substituting $\alpha_1 = -\frac{1}{3} + \eta$ into \eqref{eq:3basis} decomposes the 4D quadratic kernel as $M(k; 1, -\frac{1}{3}+\eta, \alpha_2) = (1 - 3\eta) M^{(1)}(k) + 3\eta M_{\mathrm{Wilson}}(k)$, where $M^{(1)} = M(k; 1, -\frac{1}{3}, \tilde{\alpha}_2)$. By the elementary rank-1 superadditivity identity for Schur complements with positive scalar denominators $\sigma_1, \sigma_2 > 0$,
+\begin{equation}
+  \frac{v_1 v_1^T}{\sigma_1} + \frac{v_2 v_2^T}{\sigma_2} - \frac{(v_1 + v_2)(v_1 + v_2)^T}{\sigma_1 + \sigma_2}
+  = \frac{\sigma_1 \sigma_2}{\sigma_1 + \sigma_2}\left(\frac{v_1}{\sigma_1} - \frac{v_2}{\sigma_2}\right)\left(\frac{v_1}{\sigma_1} - \frac{v_2}{\sigma_2}\right)^T \succeq 0,
+\end{equation}
+we obtain $K_{\mathrm{eff}}(M) \succeq (1 - 3\eta) K_{\mathrm{eff}}(M^{(1)}) + 3\eta K_{\mathrm{eff}}(M_{\mathrm{Wilson}}) \succeq 0$ everywhere on $[-\pi,\pi]^3 \setminus \{0\}$ (and strictly positive definite on $\hat{\vec{p}}^\perp$ whenever $a_1(g^2) < 0$).
 \end{proof}
 
-\section{Four-Layer Verification, Scope Demarcation, and Open Problems}
+\begin{remark}[Sharpness of the $a_1(g^2) \le 0$ Condition]
+Because $K_{\mathrm{eff},--}(\pi,\pi,0) = -24 a_1$ is locked to $0$ on $a_1 = 0$, marginal Gaussian link-RP is not an open condition in the unrestricted weight space. Along the two-orbit perturbation $c_0(g^2) = \frac{1}{3} - 48g^2$, $c_9(g^2) = \frac{1}{72} + g^2$, both weights stay positive and $w_{\mathrm{norm}} = 1$, $\alpha_2 = \frac{4}{9} + 32g^2 > \frac{1}{6}$, yet $a_1 = +3g^2 > 0$ immediately drives $K_{\mathrm{eff},--}(\pi,\pi,0) = -72 g^2 < 0$. By contrast, any perturbation with $a_1(g^2) < 0$ moves strictly into the interior of Gaussian link-RP.
+\end{remark}
+
+\section{Four-Layer Verification Coverage, Scope Demarcation, and Open Problems}
 \label{sec:verification}
 
-Every mathematical claim in Theorems~\ref{thm:universal}--\ref{thm:dispersion} is audited across four independent verification layers archived in the public MIT companion repository (\url{https://github.com/lluiseriksson/hypercube-improved-ym}):
+The companion MIT repository (\url{https://github.com/lluiseriksson/hypercube-improved-ym}) archives four complementary verification layers. To maintain exact honesty about verification coverage, we state precisely what each layer establishes and what rests on the analytical proofs in Sections~\ref{sec:thm1}--\ref{sec:thm5}:
 \begingroup\raggedright
 \begin{itemize}
-\item \textbf{Layer 1 (Pure-\texttt{Init} Lean~4.36.0 Formalization):} Four standalone modules (\texttt{Conservation}\-\texttt{AndCeiling}, \texttt{FarkasDimensions}, \texttt{BernsteinGaussLaw}, and \texttt{LinkRPObstruction}) proving $27$ public theorems with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\us decide}, and zero warnings under \texttt{lake build --wfail}. The axiom audit (\texttt{certs/\allowbreak lean\us axioms\us audit.txt}) certifies that every theorem depends solely on \texttt{[propext, Quot.sound]} (or \texttt{[propext]}).
-\item \textbf{Layer 2 (Zero-Float Exact-$\Q$ Certificate):} \texttt{src/\allowbreak verify\us exact\us q.py} passes an automated AST audit confirming zero floating-point literals, zero \texttt{float()} casts, and zero true-division \texttt{/} operators (\texttt{AST=(0, 0, 0)}), deterministically generating and byte-for-byte verifying \texttt{certs/\allowbreak exact\us q\us cert.json} (all $13$ general-$d$ orbit polynomials, Farkas duals, all $10$ two-orbit solutions, 3-basis parameters, exact degree-$(2,2,2)$ Bernstein coefficients, 12-edge Weingarten contractions, exact $O(a^4)$ null-wave coefficients, and $8$ length-$10$ stress-test orbits).
-\item \textbf{Layer 3 (Dual Arbitrary-Precision Interval Arithmetic):} \texttt{src/\allowbreak verify\us intervals.py} computes each dispersion energy and relative error in \texttt{python-flint} Arb ($256$-bit) and \texttt{mpmath.iv} ($85$-digit), checks interval intersection, and emits outwardly rounded 10-digit rational brackets in \texttt{certs/\allowbreak interval\us cert.json} (hull width $< 2.1 \times 10^{-75}$).
-\item \textbf{Layer 4 (Nonlinear Lattice Gauge \& Concordance Suite):} \texttt{tests/test\us hypercube\us ym.py} ($6$ tests, \texttt{pytest -W error}) independently verifies nonlinear $\SU(2)/\SU(3)/\SU(4)$ positivity and $\Z_2$ two-plane $\pi$-flux zero modes, non-constant smooth 4D $\SU(3)$ continuum limit ($a_1 = a_2 = 0$, $a_3 = -\frac{1}{24}$) via Richardson extrapolation, direct Brillouin-zone 3-basis and Gauss-law phase-transition scans, exact $\Uone$ 12-edge chair $O(\tilde{\beta}^2)$ contraction, exhaustive temporal-span-$\le 1$ checks across all $774$ 4D loops/site, and SHA-256, schema, and Lean concordance across all certificates.
+\item \textbf{Layer 1 (Pure-\texttt{Init} Lean~4.36.0 Formalization):} Four standalone modules (\texttt{ConservationAndCeiling}, \texttt{FarkasDimensions}, \texttt{BernsteinGaussLaw}, \texttt{LinkRPObstruction}) proving $27$ theorems over \texttt{Int}/\texttt{Nat} with zero Mathlib dependencies, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero \texttt{native\us decide}, and zero warnings under \texttt{lake build --wfail} (audit in \texttt{certs/\allowbreak lean\us axioms\us audit.txt}). Layer~1 formally certifies the algebraic, Farkas-dual, universal-$d$ polynomial sign, degree-$(2,2,2)$ Bernstein non-negativity, coercivity, and rational-arithmetic consequences once the loop coefficients, Bernstein expansions, and exact-cover counts are supplied; it does \emph{not} formalize continuum gauge expansions, matrix Haar integration, or arbitrary-length loop enumeration.
+\item \textbf{Layer 2 (Zero-Float Exact-$\Q$ Computation):} \texttt{src/\allowbreak verify\us exact\us q.py} passes an automated AST audit (\texttt{AST=(0, 0, 0)}: zero float literals, zero \texttt{float()}, zero \texttt{/}) and deterministically computes and verifies \texttt{certs/\allowbreak exact\us q\us cert.json}: exhaustive enumeration of all $13$ length-$\le 8$ orbits, general-$d$ rational polynomials via quaternion $\SU(2)$ expansion, Farkas duals and all $10$ two-orbit solutions, 4D 3-basis parameters, exact degree-$(2,2,2)$ Bernstein expansions and edge degeneracy $Q(t,1,1;\frac{1}{6}) = 0$, exact 12-edge chair Weingarten contractions (including vanishing mixed $c_9 c_{11}$ term), exact unit-normalized $O(a^4)$ null-wave eigenvalues (both polarizations), and $8$ length-$10$ stress-test orbits. Arbitrary-length universality in Theorem~\ref{thm:universal} is established by the analytical proof in Section~\ref{sec:thm1}.
+\item \textbf{Layer 3 (Dual Arbitrary-Precision Interval Arithmetic):} \texttt{src/\allowbreak verify\us intervals.py} computes all Table~\ref{tab:dispersion} dispersion energies and thresholds simultaneously in \texttt{python-flint} Arb ($256$-bit) and \texttt{mpmath.iv} ($85$-digit), emitting outward-rounded 10-digit brackets in \texttt{certs/\allowbreak interval\us cert.json} (hull width $< 2.1 \times 10^{-75}$).
+\item \textbf{Layer 4 (Independent Nonlinear Lattice Gauge \& Concordance Tests):} \texttt{tests/\allowbreak test\us hypercube\us ym.py} ($6$ tests, \texttt{pytest -W error}) independently checks nonlinear $\SU(2)/\SU(3)/\SU(4)$ positivity and 4D $\Z_2$ two-plane $\pi$-flux zero modes, non-constant smooth 4D $\SU(3)$ continuum limit via Richardson extrapolation, direct 4D Brillouin-zone 3-basis, Hessian corner $M_{00}(0,\pi,\pi,\pi)$, universal in-plane branch \eqref{eq:inplane_div}, $\alpha_2 = \frac{1}{6}$ edge degeneracy, exact $\Uone$ 12-edge chair contraction including vanishing $c_9 c_{11}$ cross term, exhaustive temporal-span-$\le 1$ verification across all $892$ 4D loops/site, and cross-layer SHA-256/schema/Lean concordance.
 \end{itemize}
 \endgroup
 
 \paragraph{Scope Demarcation.}
-Our results establish exact tree-level ($O(a^2)$ and $O(a^4)$) improvement, all-coupling Osterwalder--Seiler site reflection positivity, global classical coercivity, exact weak-coupling Gaussian link-RP classification, and exact small-$\beta$ non-perturbative link-RP breakdown. We do \emph{not} compute the 1-loop radiative improvement coefficients $c_i^{(1)}(g^2)$ (cf.\ \cite{LuscherWeisz1985,Alford1995}), nor do we establish a non-perturbative continuum limit or Yang--Mills mass gap for these actions.
+Our results cover exact tree-level ($O(a^2)$ and $O(a^4)$) improvement, finite-volume Osterwalder--Seiler site-RP, global classical coercivity, weak-coupling Gaussian link-RP classification, and small-$\beta$ non-perturbative link-RP breakdown. Dimensional non-existence in Theorem~\ref{thm:farkas} applies specifically to unit-hypercube loops of length $\le 8$ (existence of non-negative improved actions at loop length $\ge 10$ in $d \ge 6$ is not settled here). We do not compute 1-loop radiative coefficients $c_i^{(1)}(g^2)$ \cite{LuscherWeisz1985,Alford1995}, nor do we construct a non-perturbative continuum limit or Yang--Mills mass gap.
 
 \paragraph{Open Problems.}
-Three concrete problems emerge directly from Theorems~\ref{thm:universal}--\ref{thm:dispersion}:
 \begin{enumerate}
-\item \emph{1-Loop Radiative Coefficients for $S_{\mathrm{HC9}}$ and $S_{\mathrm{HC}}(2/5)$:} Compute the explicit 1-loop $O(g^2 a^2)$ counterterms $c_i^{(1)}$ within the 13-orbit unit-hypercube basis and determine the exact maximal coupling $g_*^2$ up to which $c_i(g^2) > 0$ and $\alpha_2(g^2) \ge \frac{1}{6}$ persist.
-\item \emph{$\SU(2)$ Strong-Coupling Link-RP for $S_{\mathrm{HC9}}$:} Since $\ImPart\Tr W \equiv 0$ for $\SU(2)$, determine whether an even-parity (real-character) multi-loop observable breaks non-perturbative link-RP for $S_{\mathrm{HC9}}$ at $O(\beta^2)$ or $O(\beta^3)$ when $N = 2$.
-\item \emph{Non-Perturbative Spectrum and Glueball Scaling of $S_{\mathrm{HC}}(2/5)$:} Investigate whether the remarkable broadband tree-level dispersion accuracy of $S_{\mathrm{HC}}(2/5)$ ($4.36\%$ error at $(\pi,\pi,\pi)$, zero ghosts, all-coupling site-RP, exact even-step Bachas concavity) translates into reduced rotational symmetry breaking and cleaner glueball effective-mass plateaus in 4D $\SU(3)$ Monte Carlo simulations.
+\item \emph{1-Loop Radiative Improvement on the 13-Orbit Unit-Hypercube Basis:} Compute the explicit 1-loop $O(g^2 a^2)$ counterterms $c_i^{(1)}$ for $S_{\mathrm{HC9}}$ and $S_{\mathrm{HC}}(2/5)$ and determine whether the resulting 1-loop trajectory enters the non-negative cone ($c_j^{(1)} \ge 0$ for unoccupied orbits) and its maximal coupling $g_*^2$.
+\item \emph{$\SU(2)$ Small-$\beta$ Link-RP for $S_{\mathrm{HC9}}$:} Since $\ImPart\Tr W \equiv 0$ for $N = 2$, determine whether an even-parity (real-character) multi-loop observable breaks small-$\beta$ link-RP for $S_{\mathrm{HC9}}$ when $G = \SU(2)$.
+\item \emph{Non-Perturbative Glueball Scaling of $S_{\mathrm{HC9}}$ and $S_{\mathrm{HC}}(2/5)$:} Test numerically in 4D $\SU(3)$ Monte Carlo simulations whether all-coupling site-RP (exact even-step Bachas concavity), ghost-freedom, and $O(a^2)$ improvement yield improved rotational symmetry and glueball effective-mass plateaus compared to Wilson and Symanzik actions.
 \end{enumerate}
 
 \appendix
 \section{Statement-to-Artifact Concordance}
 \label{app:concordance}
 
-Table~\ref{tab:concordance} maps each theorem in this paper to its exact formal Lean~4.36.0 declarations, exact-$\Q$ certificate keys, dual-interval certificate keys, and independent Layer~4 tests.
+Table~\ref{tab:concordance} records the exact division of labor between analytical proofs in the manuscript and the four verification layers.
 
 \begin{table}[ht]
 \centering
-\caption{Exact statement-to-artifact concordance across all four verification layers.}
+\caption{Exact concordance distinguishing analytical proofs from Layer 1 (Lean algebraic/Farkas/Bernstein/arithmetic kernel theorems), Layers 2--3 (exact-$\Q$ and dual-interval JSON keys), and Layer 4 (independent \texttt{pytest} checks).}
 \label{tab:concordance}
 \renewcommand{\arraystretch}{1.18}
 \scriptsize
-\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.8cm}@{}}
 \toprule
-Result & Layer 1 (Lean~4.36.0 pure-\texttt{Init}) & Layers 2--3 (JSON Keys) & Layer 4 (\texttt{pytest}) \\
+Result & Layer 1 (Lean~4.36.0 pure-\texttt{Init}) & Layers 2--3 (JSON Keys) & Layer 4 (\texttt{pytest}) & Analytical Scope \\
 \midrule
-Thm~\ref{thm:universal} & \texttt{temporal\us span\us le\us one\us offshell\us nogo}, \texttt{temporal\us span\us le\us one\us eom\us lockin}, \texttt{three\us basis\us dispersion\us fix}, \texttt{face\us diagonal\us universal\us ceiling}, \texttt{zone\us edge\us universal\us value} & \texttt{free\us gluon\us 3basis\us 4d}, \texttt{length10\us universal\us sample} & \texttt{test\us 4d\us brillouin\us zone\us 3basis\us and\us gauss\us law\us phase\us transition}, \texttt{test\us site\us reflection\us positivity\us temporal\us span\us le\us one} \\
+Thm~\ref{thm:universal} & \texttt{temporal\us span\us le\us one\us offshell\us nogo}, \texttt{temporal\us span\us le\us one\us eom\us lockin}, \texttt{three\us basis\us dispersion\us fix}, \texttt{face\us diagonal\us universal\us ceiling}, \texttt{zone\us edge\us universal\us value} & \texttt{free\us gluon\us 3basis\us 4d}, \texttt{length10\us universal\us sample} & \texttt{test\us 4d\us brillouin\us zone\us ...}, \texttt{test\us site\us reflection\us positivity\us ...} & Arbitrary-length sum rule, 3-basis Ward proof, pencil pole reality \\
 \midrule
-Thm~\ref{thm:farkas} & \texttt{all\us 13\us orbits\us conservation\us law\us all\us d}, \texttt{farkas\us d4\us max\us c0\us one\us third}, \texttt{farkas\us d5\us zero\us plaquette\us forced}, \texttt{farkas\us na\us strictly\us negative\us all\us d\us ge\us 6}, \texttt{farkas\us ab\us strictly\us negative\us all\us d\us ge\us 9}, \texttt{abelian\us plaquette\us orbit12\us all\us 4\us to\us 8} & \texttt{orbits\us le8}, \texttt{farkas\us and\us polytope} & \texttt{test\us nonlinear\us sun\us positivity\us and\us piflux\us zero\us modes}, \texttt{test\us nonconstant\us smooth\us su3\us continuum\us limit} \\
+Thm~\ref{thm:farkas} & \texttt{all\us 13\us orbits\us conservation\us law\us all\us d}, \texttt{farkas\us d4\us max\us c0\us one\us third}, \texttt{farkas\us d5\us zero\us plaquette\us forced}, \texttt{farkas\us na\us strictly\us negative\us all\us d\us ge\us 6}, \texttt{farkas\us ab\us strictly\us negative\us all\us d\us ge\us 9}, \texttt{abelian\us plaquette\us orbit12\us all\us 4\us to\us 8} & \texttt{orbits\us le8}, \texttt{farkas\us and\us polytope} & \texttt{test\us nonlinear\us sun\us positivity\us ...}, \texttt{test\us nonconstant\us smooth\us su3\us ...} & Dual uniqueness, opposite-sign $a_2$ pair exclusion, 4D $\pi$-flux \\
 \midrule
-Thm~\ref{thm:bernstein} & \texttt{hessian\us weight\us positivity\us all\us u\us v}, \texttt{zone\us corner\us marginal\us threshold}, \texttt{hc9\us hc11\us hc7\us 3basis\us parameters}, \texttt{interpolation\us threshold\us and\us pythagorean}, \texttt{bernstein1d\us expand}, \texttt{symBernstein3D\us nonneg}, \texttt{s00\us positivity\us all\us a2\us nonneg}, \texttt{Q\us bernstein\us coeffs\us nonneg\us all\us a2\us ge\us 1\us 6}, \texttt{Tr\us bernstein\us coeffs\us nonneg\us all\us a2\us ge\us 1\us 6}, \texttt{universal\us marginal\us gaussian\us link\us rp\us sufficiency}, \texttt{Q\us hc9\us exact\us corner\us values}, \texttt{Q\us threshold\us exact\us corner\us values} & \texttt{bernstein\us gauss\us law\us universal} & \texttt{test\us 4d\us brillouin\us zone\us 3basis\us and\us gauss\us law\us phase\us transition} \\
+Thm~\ref{thm:bernstein} & \texttt{hessian\us weight\us positivity\us all\us u\us v}, \texttt{zone\us corner\us marginal\us threshold}, \texttt{hc9\us hc11\us hc7\us 3basis\us parameters}, \texttt{interpolation\us threshold\us and\us pythagorean}, \texttt{bernstein1d\us expand}, \texttt{symBernstein3D\us nonneg}, \texttt{s00\us positivity\us all\us a2\us nonneg}, \texttt{Q\us bernstein\us coeffs\us nonneg\us all\us a2\us ge\us 1\us 6}, \texttt{Tr\us bernstein\us coeffs\us nonneg\us all\us a2\us ge\us 1\us 6}, \texttt{universal\us marginal\us gaussian\us link\us rp\us sufficiency}, \texttt{Q\us hc9\us exact\us corner\us values}, \texttt{Q\us threshold\us exact\us corner\us values} & \texttt{bernstein\us gauss\us law\us universal} & \texttt{test\us 4d\us brillouin\us zone\us ...} & Real-valued $[0,1]^3$ Bernstein lift, exact zero set ($\alpha_2 > \frac{1}{6}$ vs $\frac{1}{6}$) \\
 \midrule
-Thm~\ref{thm:link_rp_obstruction} & \texttt{joint\us saturation\us eliminates\us plaquettes\us 12edge}, \texttt{chair\us 12edge\us strict\us negativity} & \texttt{chair\us 12edge\us weingarten\us SUN} & \texttt{test\us 12edge\us chair\us link\us rp\us obstruction\us exact\us and\us numerical} \\
+Thm~\ref{thm:link_rp_obstruction} & \texttt{joint\us saturation\us eliminates\us plaquettes\us 12edge}, \texttt{chair\us 12edge\us strict\us negativity} & \texttt{chair\us 12edge\us weingarten\us SUN} & \texttt{test\us 12edge\us chair\us link\us rp\us ...} & One-cut gauge fixing, rank-1 Haar/Weingarten identity, $O(\tilde{\beta}^3)$ \\
 \midrule
-Thm~\ref{thm:dispersion} & \texttt{hc9\us hc11\us global\us coercivity}, \texttt{oa4\us pythagorean\us and\us sevenfold\us gain} & \texttt{oa4\us null\us wave\us dispersion}, \texttt{dispersion\us table}, \texttt{exact\us thresholds} & \texttt{test\us certificate\us provenance\us schema\us and\us lean\us concordance} \\
+Thm~\ref{thm:dispersion} & \texttt{hc9\us hc11\us global\us coercivity}, \texttt{oa4\us pythagorean\us and\us sevenfold\us gain} & \texttt{oa4\us null\us wave\us dispersion}, \texttt{dispersion\us table}, \texttt{exact\us thresholds} & \texttt{test\us certificate\us provenance\us ...} & Convex decomposition on $a_1 \le 0$ manifold, in-plane branch \eqref{eq:inplane_div} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -647,7 +683,7 @@ M.~L\"uscher and P.~Weisz, \emph{On-shell improved lattice gauge theories}, Comm
 C.~Bachas, \emph{Convexity of the quarkonium potential}, Phys.\ Rev.\ D \textbf{33} (1986), 2723--2725.
 
 \bibitem{MenottiPelissetto1987}
-P.~Menotti and A.~Pelissetto, \emph{Reflection positivity and gravitational doubling}, Commun.\ Math.\ Phys.\ \textbf{113} (1987), 369--373; and \emph{General proof of Osterwalder--Schrader positivity for the Wilson action}, Nucl.\ Phys.\ B \textbf{288} (1987), 813--832.
+P.~Menotti and A.~Pelissetto, \emph{General proof of Osterwalder--Schrader positivity for the Wilson action}, Commun.\ Math.\ Phys.\ \textbf{113} (1987), 369--373.
 
 \bibitem{Alford1995}
 M.~Alford, W.~Dimm, G.~P. Lepage, G.~Hockney, and P.~B. Mackenzie, \emph{Lattice QCD on small computers}, Phys.\ Lett.\ B \textbf{361} (1995), 87--94.
